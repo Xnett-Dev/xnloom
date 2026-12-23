@@ -37,5 +37,5 @@ results it asks for. Use "Only local models" when that must not happen.
 
 ## Report a problem
 
-Version 0.1.0a6 is an alpha candidate. Use private vulnerability reporting if enabled on the repository,
+Version 0.1.0a6 is an alpha release. Use private vulnerability reporting if enabled on the repository,
 or contact the maintainer privately. Keep sensitive data out of public issues.

@@ -53,8 +53,7 @@ How skills are chosen: those set to always apply are read for every request of t
 matches their name, description or triggers. A few are added in full and the rest by name, so the assistant can read one with
 `read_skill` when it needs it.
 
-The [xnloom skills](https://github.com/Xnett-Dev/xnloom-skills) library has general skills and a check (`check.py`) that every
-skill must pass: a valid header, no risky instructions, and an `evals.yaml` whose requests lead to the right skill.
+See the [built-in skills](../src/xnloom/skills/builtin) for examples of headers, trigger phrases and instructions.
 
 ## Model profiles
 

@@ -1,6 +1,8 @@
 # Changes
 
-## 0.1.0a6 candidate
+## 0.1.0a6 · 23 December 2026
+
+[Signed Linux packages](https://github.com/Xnett-Dev/xnloom/releases/tag/v0.1.0a6) · [Local model benchmarks](docs/benchmarks/benchmark.md)
 
 ### Startup, tools and evaluation
 

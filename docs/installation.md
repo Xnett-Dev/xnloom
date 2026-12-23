@@ -20,11 +20,42 @@ the release they were built for: a package for Ubuntu 24.04 does not install on 
 
 ## Install
 
-For the 0.1.0a6 alpha, use a fresh download folder. Choose the two files for your distribution from the same
+For the [0.1.0a6 alpha](https://github.com/Xnett-Dev/xnloom/releases/tag/v0.1.0a6), use a fresh download folder. Choose the two files for your distribution from the same
 release, or only the core package on EL10. For a terminal-only installation, omit the desktop package.
 Check the files against SHA256SUMS before installation. The download names use dots where the package
 manager displays a tilde. A historical development package may sort above an alpha. Check the proposed
 transaction before continuing and back up your data. Avoid forcing a downgrade.
+
+### Verify the download
+
+Get `xnloom-release-key.asc`, `SHA256SUMS` and `SHA256SUMS.asc` from the same release as your packages.
+Use a fresh directory. Check that the key file contains a single primary key with this fingerprint.
+
+```text
+AA97 8CE8 6CF1 B58B E83E  955C BA90 F1D4 4254 4BEC
+```
+
+```sh
+gpg --show-keys --fingerprint xnloom-release-key.asc
+```
+
+Stop if the fingerprint differs. With GnuPG installed, verify the signed checksum list and the files you downloaded.
+
+```sh
+gpg --dearmor --output xnloom-release.gpg xnloom-release-key.asc
+gpgv --keyring "$PWD/xnloom-release.gpg" SHA256SUMS.asc SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+Require a good signature and an `OK` line for **every** package you intend to install. Missing files are skipped.
+Each RPM carries an embedded signature. The DEB files have separate signatures. To check one directly,
+download its matching `.asc` file and run, for example,
+
+```sh
+gpgv --keyring "$PWD/xnloom-release.gpg" xnloom_0.1.0.a6-10.debian13_amd64.deb.asc xnloom_0.1.0.a6-10.debian13_amd64.deb
+```
+
+### Install the packages
 
 Run the command for your system in that folder.
 

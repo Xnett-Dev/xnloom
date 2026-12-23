@@ -1,6 +1,6 @@
 # Contributing
 
-Version 0.1.0a6 is an alpha candidate. Contributions remain closed pending a maintainer announcement.
+Version 0.1.0a6 is an alpha release. Contributions remain closed pending a maintainer announcement.
 
 Once contributions open, follow these steps.
 

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+<title id="title">Time and input tokens with and without the timeout</title>
+<desc id="desc">xnloom took 1.4% longer overall. Removing the timeout and its matched attempt increased that gap to 20.5%. Removing all weekend delivery attempts increased it to 26.5%. The table gives both totals for every subset.</desc>
+<rect x="0" y="0" width="1000.00" height="760" fill="#0b0b0b" rx="16"/>
+<rect x="28" y="29" width="7.00" height="15" fill="#2bb3f3" rx="3"/>
+<text x="46" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#2bb3f3">xnloom    /    0.1.0a6    /    23 DEC 2026</text>
+<text x="972" y="42" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="14" text-anchor="end" fill="#b9b9b5">Qwen4 35B-A3B  ·  UD-IQ4_XS</text>
+<text x="28" y="89" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="34" text-anchor="start" fill="#f2f2f0">How one timeout changes the totals</text>
+<text x="29" y="124" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18" text-anchor="start" fill="#b9b9b5">Pi-Bolt reached the time limit on one weekend delivery attempt after 185 model requests.</text>
+<rect x="29" y="155" width="13.00" height="13" fill="#2bb3f3" rx="3"/>
+<text x="51" y="168" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#2bb3f3">xnloom  ·  787bf22</text>
+<rect x="246" y="155" width="13.00" height="13" fill="#45ccac" rx="3"/>
+<text x="268" y="168" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#45ccac">Pi-Bolt  ·  1.6.0</text>
+<text x="970" y="168" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="#b9b9b5">Each row uses the same sample for both clients.</text>
+<text x="29" y="215" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#b9b9b5">Sample per client</text>
+<text x="306" y="215" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#b9b9b5">Total time in seconds</text>
+<text x="652" y="215" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#b9b9b5">Reported input tokens</text>
+<rect x="25" y="232" width="950.00" height="102" fill="#191919" rx="11"/>
+<text x="41" y="277" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#f2f2f0">All 17 tasks</text>
+<text x="41" y="305" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#b9b9b5">204 attempts</text>
+<rect x="306" y="259" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="259" width="199.40" height="14" fill="#2bb3f3" rx="4"/>
+<text x="608" y="273" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">1,424.3</text>
+<rect x="652" y="259" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="259" width="98.17" height="14" fill="#2bb3f3" rx="4"/>
+<text x="954" y="273" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">3.74M</text>
+<rect x="306" y="294" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="294" width="196.63" height="14" fill="#45ccac" rx="4"/>
+<text x="608" y="308" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">1,404.5</text>
+<rect x="652" y="294" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="294" width="200.74" height="14" fill="#45ccac" rx="4"/>
+<text x="954" y="308" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">7.65M</text>
+<rect x="25" y="346" width="950.00" height="102" fill="#191919" rx="11"/>
+<text x="41" y="391" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#f2f2f0">Without the timeout pair</text>
+<text x="41" y="419" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#b9b9b5">203 attempts</text>
+<rect x="306" y="373" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="373" width="196.39" height="14" fill="#2bb3f3" rx="4"/>
+<text x="608" y="387" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">1,402.8</text>
+<rect x="652" y="373" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="373" width="96.93" height="14" fill="#2bb3f3" rx="4"/>
+<text x="954" y="387" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">3.69M</text>
+<rect x="306" y="408" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="408" width="163.02" height="14" fill="#45ccac" rx="4"/>
+<text x="608" y="422" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">1,164.4</text>
+<rect x="652" y="408" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="408" width="64.07" height="14" fill="#45ccac" rx="4"/>
+<text x="954" y="422" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">2.44M</text>
+<rect x="25" y="460" width="950.00" height="102" fill="#191919" rx="11"/>
+<text x="41" y="505" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#f2f2f0">Without weekend delivery</text>
+<text x="41" y="533" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#b9b9b5">192 attempts</text>
+<rect x="306" y="487" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="487" width="171.51" height="14" fill="#2bb3f3" rx="4"/>
+<text x="608" y="501" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">1,225.0</text>
+<rect x="652" y="487" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="487" width="82.69" height="14" fill="#2bb3f3" rx="4"/>
+<text x="954" y="501" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#2bb3f3">3.15M</text>
+<rect x="306" y="522" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="306" y="522" width="135.58" height="14" fill="#45ccac" rx="4"/>
+<text x="608" y="536" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">968.4</text>
+<rect x="652" y="522" width="210.00" height="14" fill="#30302f" rx="4"/>
+<rect x="652" y="522" width="50.16" height="14" fill="#45ccac" rx="4"/>
+<text x="954" y="536" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end" fill="#45ccac">1.91M</text>
+<rect x="28" y="592" width="944.00" height="1" fill="#333331" rx="0"/>
+<text x="29" y="631" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#f2f2f0">xnloom took 1.4% longer overall and 20.5% longer without the timeout pair.</text>
+<text x="29" y="666" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#b9b9b5">That Pi-Bolt attempt reported 5.21 million input tokens, including 5.11 million from cache.</text>
+<text x="29" y="694" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#b9b9b5">One interrupted request lacked usage data. The token totals include only reported usage.</text>
+<text x="29" y="733" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#b9b9b5">Bars start at zero and share one scale per column. M means million.</text>
+</svg>

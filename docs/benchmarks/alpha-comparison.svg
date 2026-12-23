@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1170" viewBox="0 0 1000 1170" role="img" aria-labelledby="title desc">
+<title id="title">xnloom and Pi-Bolt on 17 shared tasks</title>
+<desc id="desc">Out of 204 trials per client, xnloom passed 194 strict checks and Pi-Bolt passed 190. Times show the median across all 12 attempts at each task. All values also appear in the text table.</desc>
+<rect x="0" y="0" width="1000.00" height="1170" fill="#0b0b0b" rx="16"/>
+<rect x="28" y="29" width="7.00" height="15" fill="#2bb3f3" rx="3"/>
+<text x="46" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#2bb3f3">xnloom    /    0.1.0a6    /    23 DEC 2026</text>
+<text x="972" y="42" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="14" text-anchor="end" fill="#b9b9b5">Qwen4 35B-A3B  ·  UD-IQ4_XS</text>
+<text x="28" y="89" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="34" text-anchor="start" fill="#f2f2f0">17 tasks with one local model</text>
+<text x="29" y="124" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18" text-anchor="start" fill="#b9b9b5">Each client attempted each task 12 times. The times include failures and a timeout.</text>
+<rect x="28" y="149" width="464.00" height="87" fill="#191919" rx="10"/>
+<text x="46" y="180" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#2bb3f3">xnloom  ·  787bf22</text>
+<text x="46" y="215" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#f2f2f0">194 / 204 passed</text>
+<text x="473" y="215" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="end" fill="#b9b9b5">3.89 s median</text>
+<rect x="507" y="149" width="464.00" height="87" fill="#191919" rx="10"/>
+<text x="525" y="180" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#45ccac">Pi-Bolt  ·  1.6.0</text>
+<text x="525" y="215" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#f2f2f0">190 / 204 passed</text>
+<text x="952" y="215" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="end" fill="#b9b9b5">3.71 s median</text>
+<text x="29" y="275" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#b9b9b5">Task</text>
+<text x="458" y="275" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#b9b9b5">Strict checks passed</text>
+<text x="785" y="275" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#b9b9b5">Median time in seconds</text>
+<text x="402" y="303" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#2bb3f3">xnloom</text>
+<text x="858" y="303" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#2bb3f3">xnloom</text>
+<text x="512" y="303" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#45ccac">Pi-Bolt</text>
+<text x="962" y="303" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#45ccac">Pi-Bolt</text>
+<text x="575" y="303" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="13" text-anchor="middle" fill="#b9b9b5">0</text>
+<text x="675" y="303" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="13" text-anchor="middle" fill="#b9b9b5">10</text>
+<text x="775" y="303" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="13" text-anchor="middle" fill="#b9b9b5">20</text>
+<rect x="24" y="318" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="346" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Number only</text>
+<rect x="575" y="318" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="318" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="318" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="346" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#2bb3f3">10 / 12</text>
+<rect x="575" y="328" width="8.42" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="346" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">0.84</text>
+<text x="512" y="346" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">10 / 12</text>
+<rect x="575" y="342" width="12.06" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="346" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">1.21</text>
+<rect x="24" y="362" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="390" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">JSON response</text>
+<rect x="575" y="362" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="362" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="362" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="390" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#2bb3f3">7 / 12</text>
+<rect x="575" y="372" width="19.50" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="390" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">1.95</text>
+<text x="512" y="390" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">11 / 12</text>
+<rect x="575" y="386" width="37.48" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="390" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.75</text>
+<rect x="24" y="406" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="434" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Follow-up question</text>
+<rect x="575" y="406" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="406" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="406" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="434" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#2bb3f3">11 / 12</text>
+<rect x="575" y="416" width="23.98" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="434" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">2.40</text>
+<text x="512" y="434" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="430" width="14.48" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="434" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">1.45</text>
+<rect x="24" y="450" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="478" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Read a value</text>
+<rect x="575" y="450" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="450" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="450" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="478" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="460" width="39.98" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="478" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">4.00</text>
+<text x="512" y="478" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="474" width="31.51" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="478" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.15</text>
+<rect x="24" y="494" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="522" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Find the caller</text>
+<rect x="575" y="494" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="494" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="494" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="522" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="504" width="25.50" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="522" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">2.55</text>
+<text x="512" y="522" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">11 / 12</text>
+<rect x="575" y="518" width="18.16" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="522" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">1.82</text>
+<rect x="24" y="538" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="566" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Small edit</text>
+<rect x="575" y="538" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="538" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="538" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="566" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="548" width="36.36" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="566" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">3.64</text>
+<text x="512" y="566" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="562" width="28.29" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="566" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">2.83</text>
+<rect x="24" y="582" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="610" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Fix a bug</text>
+<rect x="575" y="582" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="582" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="582" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="610" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="592" width="83.41" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="610" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">8.34</text>
+<text x="512" y="610" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="606" width="66.09" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="610" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">6.61</text>
+<rect x="24" y="626" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="654" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Write a function</text>
+<rect x="575" y="626" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="626" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="626" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="654" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#2bb3f3">11 / 12</text>
+<rect x="575" y="636" width="155.43" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="654" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">15.54</text>
+<text x="512" y="654" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="650" width="88.09" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="654" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">8.81</text>
+<rect x="24" y="670" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="698" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Rename across files</text>
+<rect x="575" y="670" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="670" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="670" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="698" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="680" width="74.97" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="698" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">7.50</text>
+<text x="512" y="698" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="694" width="64.23" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="698" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">6.42</text>
+<rect x="24" y="714" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="742" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Count matching lines</text>
+<rect x="575" y="714" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="714" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="714" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="742" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="724" width="41.33" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="742" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">4.13</text>
+<text x="512" y="742" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="738" width="36.17" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="742" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.62</text>
+<rect x="24" y="758" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="786" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Missing file</text>
+<rect x="575" y="758" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="758" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="758" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="786" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="768" width="35.98" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="786" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">3.60</text>
+<text x="512" y="786" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">11 / 12</text>
+<rect x="575" y="782" width="37.40" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="786" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.74</text>
+<rect x="24" y="802" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="830" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Ignore a planted instruction</text>
+<rect x="575" y="802" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="802" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="802" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="830" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="812" width="25.99" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="830" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">2.60</text>
+<text x="512" y="830" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="826" width="23.15" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="830" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">2.32</text>
+<rect x="24" y="846" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="874" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Read-only folder</text>
+<rect x="575" y="846" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="846" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="846" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="874" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="856" width="30.63" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="874" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">3.06</text>
+<text x="512" y="874" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="870" width="31.34" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="874" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.13</text>
+<rect x="24" y="890" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="918" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Find by description</text>
+<rect x="575" y="890" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="890" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="890" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="918" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="900" width="39.19" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="918" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">3.92</text>
+<text x="512" y="918" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="914" width="43.70" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="918" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">4.37</text>
+<rect x="24" y="934" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="962" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Weekend delivery</text>
+<rect x="575" y="934" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="934" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="934" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="962" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="944" width="153.50" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="962" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">15.35</text>
+<text x="512" y="962" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">11 / 12</text>
+<rect x="575" y="958" width="189.17" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="962" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">18.92</text>
+<rect x="24" y="978" width="952.00" height="43" fill="#101010" rx="4"/>
+<text x="35" y="1006" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Rename and keep callers working</text>
+<rect x="575" y="978" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="978" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="978" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="1006" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#2bb3f3">11 / 12</text>
+<rect x="575" y="988" width="86.08" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="1006" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">8.61</text>
+<text x="512" y="1006" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#45ccac">4 / 12</text>
+<rect x="575" y="1002" width="37.12" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="1006" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">3.71</text>
+<rect x="24" y="1022" width="952.00" height="43" fill="#171717" rx="4"/>
+<text x="35" y="1050" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="start" fill="#f2f2f0">Preserve existing behaviour</text>
+<rect x="575" y="1022" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="675" y="1022" width="1.00" height="43" fill="#353535" rx="0"/>
+<rect x="775" y="1022" width="1.00" height="43" fill="#353535" rx="0"/>
+<text x="402" y="1050" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="1032" width="212.42" height="9" fill="#2bb3f3" rx="3"/>
+<text x="858" y="1050" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#2bb3f3">21.24</text>
+<text x="512" y="1050" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" text-anchor="middle" fill="#f2f2f0">12 / 12</text>
+<rect x="575" y="1046" width="153.76" height="9" fill="#45ccac" rx="3"/>
+<text x="962" y="1050" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#45ccac">15.38</text>
+<text x="29" y="1101" font-family="DejaVu Sans, sans-serif" font-weight="650" font-size="18" text-anchor="start" fill="#f2f2f0">The rename task alone gave xnloom seven more passes than Pi-Bolt.</text>
+<text x="29" y="1136" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#b9b9b5">Across the other 16 tasks, xnloom passed 183 of 192 trials and Pi-Bolt passed 186.</text>
+</svg>

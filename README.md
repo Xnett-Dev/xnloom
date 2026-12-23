@@ -14,7 +14,7 @@ provider. The same local server is behind all three ways to use it:
 - **xnloom desktop**, the window, for Linux
 - **scripts**: `xnloom chat --json` prints every event as a line of JSON
 
-In development, licensed under [Apache-2.0](LICENSE).
+**[Download 0.1.0a6 for Linux](https://github.com/Xnett-Dev/xnloom/releases/tag/v0.1.0a6)** · [Install and verify](docs/installation.md#install) · [Benchmarks](#benchmarks) · [Apache-2.0](LICENSE)
 
 ## What it does
 
@@ -23,9 +23,8 @@ In development, licensed under [Apache-2.0](LICENSE).
 - **Local first.** A switch keeps everything on your own machines. An assistant can have that rule for itself.
 - **You decide.** Reading is free; changes and commands are asked about, with the change shown first. You choose how much to allow.
 - **Memory and skills.** Facts you can see, change and delete, kept apart per project. Skills in the open Agent Skills format,
-  from the [xnloom skills](https://github.com/Xnett-Dev/xnloom-skills) library or your own.
-- **Model profiles.** The window and the sampling each family of models' publisher recommends, from
-  [xnloom model profiles](https://github.com/Xnett-Dev/xnloom-model-profiles), updated without a new release of xnloom.
+  from the [bundled library](src/xnloom/skills/builtin) or your own.
+- **Model profiles.** The [bundled profiles](src/xnloom/routing/profiles) describe context windows and sampling settings for different model families.
 - **MCP.** Tools from any MCP server, behind the same questions.
 - **Pictures.** Make and change pictures with any image model that speaks the OpenAI images API; they are saved in your
   project and shown in the chat. Off until you choose a model.
@@ -61,11 +60,11 @@ ways in; the [guide](docs/guide.md#on-your-phone) has the details.
 
 ## Start
 
-**0.1.0a6 is an alpha candidate.** Start with a local model and a project you can restore.
+**[0.1.0a6](https://github.com/Xnett-Dev/xnloom/releases/tag/v0.1.0a6) is an alpha release.** Start with a local model and a project you can restore.
 Connected operation depends on the remote server's capabilities. Paired devices need a server that
 enforces device file policy to open files over a connection.
 
-The 0.1.0a6 candidate targets Fedora 45, Debian 13 and Ubuntu 24.04 and 26.04 (command line, terminal and desktop) and AlmaLinux 10
+The 0.1.0a6 Linux packages target Fedora 45, Debian 13 and Ubuntu 24.04 and 26.04 (command line, terminal and desktop) and AlmaLinux 10
 (command line and terminal), x86-64.
 
 Follow the [installation guide](docs/installation.md#install) for your distribution. With a local model server running,
@@ -83,10 +82,31 @@ Open **How this was answered** to check the Core version and any test results.
 
 ## Benchmarks
 
-These measurements cover development commit `624050a2f122` on 22 December 2026.
-They do not measure the 0.1.0a6 release candidate.
+### 0.1.0a6 and Pi-Bolt with one local model
 
-### Four harnesses on 18 tasks
+**23 December 2026** · xnloom `787bf22433b2` · Pi-Bolt 1.6.0 · Qwen4 35B-A3B UD-IQ4_XS
+
+On 17 shared tasks, **xnloom passed 194 of 204 attempts and Pi-Bolt passed 190** under stricter checks
+applied after the run. Pi-Bolt had the lower median time, 3.71 seconds against 3.89.
+One rename accounted for the difference in pass counts. A timeout also affected the totals.
+
+![Strict checks and median time for each of the 17 tasks](docs/benchmarks/alpha-comparison.svg)
+
+<details>
+<summary>How a single timeout affected the totals</summary>
+
+![Time and input tokens with and without the timeout](docs/benchmarks/alpha-timing.svg)
+
+</details>
+
+[Full results, original scores and test conditions](docs/benchmarks/benchmark.md)
+
+### Earlier development measurements
+
+The next two comparisons cover development commit `624050a2f122` on 22 December 2026.
+Their versions, task sets and scoring rules differ from the alpha comparison above.
+
+#### Four harnesses on 18 tasks
 
 <!-- bench:start -->
 **22 December 2026** · Qwen 4 35B-A3B IQ4_XS · Apple Silicon Mac
@@ -118,7 +138,7 @@ including failures. The suite was written for xnloom. Short runs can also mean t
 
 <!-- bench:end -->
 
-### Editing Python and TypeScript together
+#### Editing Python and TypeScript together
 
 The development candidate cut median task time from **26.75 to 13.40 seconds** and used **58% fewer tool calls**
 than build 31. Both versions passed all **6 independent checks**. Each tackled two tasks three times with the same local model.

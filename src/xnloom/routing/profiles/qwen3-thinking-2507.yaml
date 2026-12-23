@@ -1,0 +1,8 @@
+name: qwen3-thinking-2507
+title: Qwen3 Thinking 2507
+version: 1.0.0
+match: ["qwen3-*thinking-2507*", "qwen3:*thinking*"]
+context: 262144
+sampling: {temperature: 0.6, top_p: 0.95, top_k: 20, min_p: 0}
+source: https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507
+notes: Always thinks; its template opens the thinking itself, so an answer may hold only the closing tag.

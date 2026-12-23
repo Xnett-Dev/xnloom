@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# /usr/local/bin/restic-backup — run by restic-backup.service. Settings in /etc/restic/env (mode 0600):
+#   RESTIC_REPOSITORY=sftp:backup@backup.example.com:/srv/restic/host1
+#   RESTIC_PASSWORD_FILE=/etc/restic/password
+set -euo pipefail
+
+paths=(/etc /srv /var/backups/db)
+
+# Databases through their own dump tool first, never by copying live files.
+if command -v pg_dump >/dev/null; then
+  install -d -m 0700 /var/backups/db
+  runuser -u postgres -- pg_dump -Fc appdb > /var/backups/db/appdb.dump
+fi
+
+restic backup "${paths[@]}" --exclude-caches --one-file-system --tag nightly
+restic forget --tag nightly --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
+restic check

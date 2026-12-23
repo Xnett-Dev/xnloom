@@ -1,0 +1,11 @@
+# Updates of the dependencies, once a month and one pull request per kind, all updates of that kind together. A pull request
+# here is a notice: the update is made in the maintainer's own repository, tested there, and comes here with the next push of
+# main, which this repository only receives (Dependabot closes its pull request when main has the update). Security alerts
+# are not held back by the schedule.
+version: 2
+updates:
+  - { package-ecosystem: pip, directory: "/", schedule: { interval: monthly }, open-pull-requests-limit: 1, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: npm, directory: "/ui", schedule: { interval: monthly }, open-pull-requests-limit: 1, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: cargo, directory: "/tui", schedule: { interval: monthly }, open-pull-requests-limit: 1, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: cargo, directory: "/desktop", schedule: { interval: monthly }, open-pull-requests-limit: 1, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: github-actions, directory: "/", schedule: { interval: monthly }, open-pull-requests-limit: 1, groups: { all: { patterns: ["*"] } } }

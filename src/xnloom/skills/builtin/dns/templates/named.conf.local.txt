@@ -1,0 +1,11 @@
+// BIND 9: an authoritative-only server for example.com. Check with: named-checkconf
+// In named.conf options: recursion no; allow-transfer { none; }; (an authoritative server is not a resolver)
+zone "example.com" {
+    type primary;
+    file "/var/named/db.example.com";      // Debian: /etc/bind/db.example.com
+    allow-transfer { 198.51.100.53; };     // the secondary only
+    also-notify { 198.51.100.53; };
+    // DNSSEC: sign automatically, then publish the DS record at the registrar.
+    dnssec-policy default;
+    inline-signing yes;
+};

@@ -1,0 +1,10 @@
+name: qwen3
+title: Qwen3 (hybrid thinking)
+version: 1.0.0
+match: ["qwen3:*", "qwen3-*"]
+context: 32768
+sampling: {temperature: 0.6, top_p: 0.95, top_k: 20, min_p: 0}
+source: https://huggingface.co/Qwen/Qwen3-8B
+notes: >-
+  Thinking is on by default, so these are the publisher's values for thinking (without thinking: temperature 0.7, top_p 0.8).
+  The publisher warns against greedy decoding. 131072 tokens with YaRN, which it advises only when long context is needed.

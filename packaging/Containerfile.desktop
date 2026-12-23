@@ -1,0 +1,4 @@
+# Builds the desktop app and its RPM for the Fedora release it is based on.
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf -y --setopt=install_weak_deps=False install cargo rust rustfmt clippy gcc webkit2gtk4.1-devel gtk3-devel librsvg2-devel openssl-devel \
+    rpm-build python3 python3-pip desktop-file-utils ripgrep git bubblewrap xorg-x11-server-Xvfb ImageMagick dbus-daemon google-noto-sans-fonts && dnf clean all

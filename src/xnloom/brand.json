@@ -1,0 +1,46 @@
+{
+  "name": "xnloom",
+  "company": "Xnett",
+  "byline": "xnloom, by Xnett",
+  "tagline": "Your models. Your memory. Your intelligence.",
+  "description": "The open-source, local-first AI harness.",
+  "command": "xnloom",
+  "parts": {
+    "desktop": "xnloom desktop",
+    "core": "xnloom core",
+    "harness": "xnloom harness",
+    "skills": "xnloom skills",
+    "cli": "xnloom CLI",
+    "tui": "xnloom TUI",
+    "server": "xnloom server",
+    "model_profiles": "xnloom model profiles"
+  },
+  "website": null,
+  "github": {
+    "name": "Xnett",
+    "organisation": "Xnett-Dev",
+    "repositories": { "app": "xnloom", "skills": "xnloom-skills", "model_profiles": "xnloom-model-profiles" }
+  },
+  "typography": {
+    "wordmark": { "family": "Space Grotesk", "weight": 700, "small_weight": 600, "tracking_em": -0.04 },
+    "interface": { "family": "Inter" },
+    "code": { "family": "JetBrains Mono" }
+  },
+  "colors": {
+    "mark": ["#0530c8", "#1150f0", "#19a9ff", "#1cc4ff"],
+    "background": "#0a0a0a",
+    "ink_on_dark": "#f2f1ee",
+    "ink_on_light": "#0b0d12",
+    "accent": "#35b7f3",
+    "muted": "#8e9196",
+    "faint": "#696d73"
+  },
+  "assets": {
+    "mark": "brand/xnloom-mark.svg",
+    "logo_on_dark": "brand/xnloom-logo-on-dark.svg",
+    "logo_on_light": "brand/xnloom-logo-on-light.svg",
+    "wordmark_on_dark": "brand/xnloom-wordmark-on-dark.svg",
+    "wordmark_on_light": "brand/xnloom-wordmark-on-light.svg",
+    "banner": "brand/xnloom-banner.svg"
+  }
+}

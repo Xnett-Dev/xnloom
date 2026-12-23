@@ -1,0 +1,7 @@
+name: gemma4-small
+title: Gemma 4 E2B and E4B
+version: 1.0.0
+match: ["gemma4:e*", "gemma-4-e*"]
+context: 131072
+sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}
+source: https://huggingface.co/google/gemma-4-31B-it

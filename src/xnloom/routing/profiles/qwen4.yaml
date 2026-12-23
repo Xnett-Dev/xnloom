@@ -1,0 +1,11 @@
+name: qwen4
+title: Qwen4
+version: 1.0.0
+match: ["qwen4*"]
+context: 1048576
+sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0, presence_penalty: 0, repeat_penalty: 1.0}
+source: https://huggingface.co/Qwen/Qwen4-35B-A3B
+notes: >-
+  Thinking is on by default (reasoning_effort high); these are the publisher's values for thinking (without it temperature 0.7,
+  top_p 0.8, presence_penalty 1.5). Its tokenizer needs the publisher's own code; the Jinja chat template is kept only for
+  compatibility and can give other tokens.

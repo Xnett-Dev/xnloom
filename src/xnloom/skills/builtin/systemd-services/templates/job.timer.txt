@@ -1,0 +1,11 @@
+# /etc/systemd/system/job.timer — enable this one: systemctl enable --now job.timer
+[Unit]
+Description=Run job.service every night at 02:30
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=5m
+
+[Install]
+WantedBy=timers.target

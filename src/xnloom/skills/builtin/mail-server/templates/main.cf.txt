@@ -1,0 +1,40 @@
+# /etc/postfix/main.cf — a small server for example.com that delivers to Dovecot over LMTP.
+# Check: postfix check ; postconf -n ; then: postfix reload
+compatibility_level = 3.6
+myhostname = mail.example.com
+mydomain = example.com
+myorigin = $mydomain
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+mynetworks = 127.0.0.0/8 [::1]/128
+inet_interfaces = all
+inet_protocols = all
+smtpd_banner = $myhostname ESMTP
+
+# Delivery to Dovecot
+mailbox_transport = lmtp:unix:private/dovecot-lmtp
+
+# Only our own users and our own domains: no open relay.
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+smtpd_recipient_restrictions = reject_non_fqdn_recipient, reject_unknown_recipient_domain
+smtpd_helo_required = yes
+
+# TLS
+smtpd_tls_cert_file = /etc/letsencrypt/live/mail.example.com/fullchain.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/mail.example.com/privkey.pem
+smtpd_tls_security_level = may
+smtpd_tls_protocols = >=TLSv1.2
+smtpd_tls_mandatory_protocols = >=TLSv1.2
+smtp_tls_security_level = may
+smtp_tls_protocols = >=TLSv1.2
+
+# Authentication through Dovecot (used only on submission, see master.cf)
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = no
+
+# DKIM signing (OpenDKIM on port 8891; or rspamd on 11332)
+# smtpd_milters = inet:127.0.0.1:8891
+# non_smtpd_milters = $smtpd_milters
+
+message_size_limit = 52428800
+disable_vrfy_command = yes

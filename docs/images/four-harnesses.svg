@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="565" viewBox="0 0 900 565" role="img" aria-labelledby="title">
+<title id="title">Harness comparison — 17 shared tasks   /   51 trials each</title>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="900" height="565" rx="14" fill="#0a0a0a"/>
+<rect x="0" y="0" width="900" height="4" rx="0" fill="#0da2e7"/>
+<g transform="translate(26 25) scale(.36)">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1150f0"/><stop offset=".5" stop-color="#19a9ff"/><stop offset="1" stop-color="#1cc4ff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b50e8"/><stop offset=".5" stop-color="#22a6ff"/><stop offset="1" stop-color="#0a55ea"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0530c8"/><stop offset=".5" stop-color="#2b86ff"/><stop offset="1" stop-color="#0636d8"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#0a3fc4"/><stop offset=".45" stop-color="#1cb4ff"/><stop offset="1" stop-color="#0b46ee"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-width="13.5" stroke-linejoin="round">
+    <path stroke="url(#a)" d="M19 5.500 45.500 31.500Q50 36 54.500 31.500L81 5.500"/>
+    <path stroke="url(#d)" d="M19 86.500 45.500 60.500Q50 56 54.500 60.500L81 86.500"/>
+    <path stroke="url(#b)" d="M5.500 18.500 28.500 41Q33.500 46 28.500 51L5.500 73.500"/>
+    <path stroke="url(#c)" d="M94.500 18.500 71.500 41Q66.500 46 71.500 51L94.500 73.500"/>
+  </g>
+</g>
+<text x="74" y="50" font-size="24" font-weight="700" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<text x="184" y="49" font-size="21" font-weight="400" fill="#a6a4a0" text-anchor="start">/</text>
+<text x="208" y="49" font-size="21" font-weight="700" fill="#e9e9e7" text-anchor="start">Harness comparison</text>
+<text x="874" y="48" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">17 shared tasks   /   51 trials each</text>
+<rect x="24" y="75" width="852" height="1" rx="0" fill="#383838"/>
+<rect x="24" y="93" width="420" height="203" rx="10" fill="#121212"/>
+<text x="39" y="125" font-size="19" font-weight="700" fill="#e9e9e7" text-anchor="start">Tasks passed</text>
+<text x="427" y="124" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="end">Higher is better</text>
+<text x="39" y="161" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="136" y="148" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="148" width="191.0" height="14" rx="4" fill="#2bb3f3"/>
+<text x="427" y="161" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">17 / 17</text>
+<text x="39" y="199" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="136" y="186" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="186" width="191.0" height="14" rx="4" fill="#2fbc9b"/>
+<text x="427" y="199" font-size="16" font-weight="700" fill="#2fbc9b" text-anchor="end">17 / 17</text>
+<text x="39" y="237" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="136" y="224" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="224" width="179.8" height="14" rx="4" fill="#efac39"/>
+<text x="427" y="237" font-size="16" font-weight="700" fill="#efac39" text-anchor="end">16 / 17</text>
+<text x="39" y="275" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="136" y="262" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="262" width="112.4" height="14" rx="4" fill="#e87254"/>
+<text x="427" y="275" font-size="16" font-weight="700" fill="#e87254" text-anchor="end">10 / 17</text>
+<rect x="456" y="93" width="420" height="203" rx="10" fill="#121212"/>
+<text x="471" y="125" font-size="19" font-weight="700" fill="#e9e9e7" text-anchor="start">Elapsed seconds</text>
+<text x="859" y="124" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="end">Lower is better</text>
+<text x="471" y="161" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="568" y="148" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="148" width="17.6" height="14" rx="4" fill="#2bb3f3"/>
+<text x="859" y="161" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">122.4</text>
+<text x="471" y="199" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="568" y="186" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="186" width="25.6" height="14" rx="4" fill="#2fbc9b"/>
+<text x="859" y="199" font-size="16" font-weight="700" fill="#2fbc9b" text-anchor="end">178.4</text>
+<text x="471" y="237" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="568" y="224" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="224" width="191.0" height="14" rx="4" fill="#efac39"/>
+<text x="859" y="237" font-size="16" font-weight="700" fill="#efac39" text-anchor="end">1,329.6</text>
+<text x="471" y="275" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="568" y="262" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="262" width="25.1" height="14" rx="4" fill="#e87254"/>
+<text x="859" y="275" font-size="16" font-weight="700" fill="#e87254" text-anchor="end">174.8</text>
+<rect x="24" y="307" width="420" height="203" rx="10" fill="#121212"/>
+<text x="39" y="339" font-size="19" font-weight="700" fill="#e9e9e7" text-anchor="start">Model calls</text>
+<text x="427" y="338" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="end">Lower is better</text>
+<text x="39" y="375" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="136" y="362" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="362" width="147.1" height="14" rx="4" fill="#2bb3f3"/>
+<text x="427" y="375" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">67</text>
+<text x="39" y="413" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="136" y="400" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="400" width="162.5" height="14" rx="4" fill="#2fbc9b"/>
+<text x="427" y="413" font-size="16" font-weight="700" fill="#2fbc9b" text-anchor="end">74</text>
+<text x="39" y="451" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="136" y="438" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="438" width="191.0" height="14" rx="4" fill="#efac39"/>
+<text x="427" y="451" font-size="16" font-weight="700" fill="#efac39" text-anchor="end">87</text>
+<text x="39" y="489" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="136" y="476" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="136" y="476" width="72.4" height="14" rx="4" fill="#e87254"/>
+<text x="427" y="489" font-size="16" font-weight="700" fill="#e87254" text-anchor="end">33</text>
+<rect x="456" y="307" width="420" height="203" rx="10" fill="#121212"/>
+<text x="471" y="339" font-size="19" font-weight="700" fill="#e9e9e7" text-anchor="start">Input tokens</text>
+<text x="859" y="338" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="end">Lower is better</text>
+<text x="471" y="375" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="568" y="362" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="362" width="92.0" height="14" rx="4" fill="#2bb3f3"/>
+<text x="859" y="375" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">310,019</text>
+<text x="471" y="413" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="568" y="400" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="400" width="150.1" height="14" rx="4" fill="#2fbc9b"/>
+<text x="859" y="413" font-size="16" font-weight="700" fill="#2fbc9b" text-anchor="end">505,610</text>
+<text x="471" y="451" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="568" y="438" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="438" width="191.0" height="14" rx="4" fill="#efac39"/>
+<text x="859" y="451" font-size="16" font-weight="700" fill="#efac39" text-anchor="end">643,480</text>
+<text x="471" y="489" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="568" y="476" width="191" height="14" rx="4" fill="#242424"/>
+<rect x="568" y="476" width="13.8" height="14" rx="4" fill="#e87254"/>
+<text x="859" y="489" font-size="16" font-weight="700" fill="#e87254" text-anchor="end">46,354</text>
+<text x="24" y="546" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="start">Qwen 4 35B-A3B  ·  IQ4_XS</text>
+<text x="875" y="546" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">Time, calls and tokens sum per-task medians</text>
+</g></svg>

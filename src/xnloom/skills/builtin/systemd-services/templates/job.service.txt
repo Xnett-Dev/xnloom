@@ -1,0 +1,13 @@
+# /etc/systemd/system/job.service — the work a timer starts. No [Install] section: only the timer is enabled.
+[Unit]
+Description=Nightly example job
+
+[Service]
+Type=oneshot
+User=job
+ExecStart=/usr/local/bin/example-job
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/example-job
+ProtectHome=yes
+PrivateTmp=yes

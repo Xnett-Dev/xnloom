@@ -1,0 +1,92 @@
+# Every push and pull request: tests, lint, type checks, audits of the dependencies, a scan for secrets in the whole history and a
+# build. It runs on GitHub's own runners with a read-only token and no secrets, and reaches nothing but public package registries.
+name: CI
+on:
+  push:
+    branches: [main, develop, "feature/**", "fix/**", "release/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python, terminal interface (Rust) and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The same container and the same commands as packaging/test.sh on a developer's computer.
+      - run: packaging/test.sh
+
+  ui:
+    name: Interface (TypeScript, build, Chromium and WebKit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "22", cache: npm, cache-dependency-path: ui/package-lock.json }
+      - run: sudo apt-get install -y --no-install-recommends ripgrep bubblewrap
+      - run: python -m venv .venv && .venv/bin/pip install --quiet ".[server,mcp,dev]"
+      - working-directory: ui
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx playwright install --with-deps chromium webkit
+          npx playwright test --trace off --browser chromium
+          npx playwright test --trace off --browser webkit
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: ui-test-results, path: ui/test-results, retention-days: 7 }
+
+  audit:
+    name: Known vulnerabilities in the dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - name: Python
+        run: |
+          # The venv's own pip is a tool of this job, not a dependency of xnloom: brought up to date so that it is not reported.
+          python -m venv /tmp/audit && /tmp/audit/bin/pip install --quiet --upgrade pip
+          /tmp/audit/bin/pip install --quiet pip-audit ".[server,mcp,keyring]"
+          /tmp/audit/bin/pip-audit --skip-editable --progress-spinner off
+      - name: npm
+        working-directory: ui
+        run: npm audit --omit=dev --audit-level=high
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Rust
+        run: |
+          cargo install cargo-audit --locked --quiet
+          cargo audit --file tui/Cargo.lock
+          cargo audit --file desktop/Cargo.lock
+
+  secrets:
+    name: Secrets in the whole history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - run: docker run --rm -v "$PWD":/repo:ro docker.io/zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner --exit-code 1
+
+  build:
+    name: Packages, contents list (SBOM) and vulnerability scan
+    needs: [test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: packaging/build-rpm.sh 0.ci${{ github.run_number }} fedora
+      - run: packaging/build-rpm.sh 0.ci${{ github.run_number }} el10
+      - run: packaging/scan.sh dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: packages, path: dist/, retention-days: 7 }

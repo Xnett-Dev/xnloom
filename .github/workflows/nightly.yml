@@ -1,0 +1,30 @@
+# Nightly: the packages of main as it is at night, kept for a week as a workflow artifact. Not a release, and never public.
+name: Nightly
+on:
+  schedule: [{ cron: "17 2 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nightly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      # A night without a new commit on main builds nothing: the packages would be those of the night before.
+      - id: new
+        run: |
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "${{ github.event_name }}" = schedule ] && [ "$age" -gt 90000 ]; then echo "build=no" >> "$GITHUB_OUTPUT"; echo "Nothing new on main since the last night."; else echo "build=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.new.outputs.build == 'yes'
+        run: packaging/build-rpm.sh "0.nightly$(date -u +%Y%m%d)" fedora
+      - if: steps.new.outputs.build == 'yes'
+        run: packaging/build-rpm.sh "0.nightly$(date -u +%Y%m%d)" el10
+      - if: steps.new.outputs.build == 'yes'
+        run: packaging/scan.sh dist
+      - if: steps.new.outputs.build == 'yes'
+        run: (cd dist && sha256sum *.rpm > SHA256SUMS)
+      - if: steps.new.outputs.build == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "xnloom-nightly-${{ github.run_number }}", path: dist/, retention-days: 7 }

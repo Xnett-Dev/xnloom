@@ -1,0 +1,42 @@
+# The app behind a reverse proxy on this host, with PostgreSQL.
+# Check: docker compose config -q (or podman compose config)
+services:
+  app:
+    build: .
+    image: example/app:1.0.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"        # only the proxy on this host reaches it
+    env_file: .env                    # mode 0600, not in Git
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 512m
+    pids_limit: 200
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  db:
+    image: docker.io/library/postgres:16.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  db-data:
+
+secrets:
+  db_password:
+    file: ./db_password.txt           # mode 0600, not in Git

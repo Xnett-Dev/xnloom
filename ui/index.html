@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover: on a phone the app reaches under the notch and the home bar; styles.css keeps its content out of them. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="%brand.colors.background%" />
+    <link rel="icon" href="logo.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="%brand.name%" />
+    <title>%brand.name%</title>
+    <meta name="description" content="%brand.byline%. %brand.description%" />
+  </head>
+  <body style="margin:0;background:hsl(0 0% 4%)">
+    <!-- The splash: shown at once, before the scripts load and while the window starts the harness. React replaces it. -->
+    <div id="root"><div id="splash" role="status" style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:13px system-ui,sans-serif;color:hsl(40 6% 91%)"><img src="logo.svg" alt="" width="44" height="44" /><img src="wordmark.svg" alt="%brand.name%" height="22" style="margin-top:8px" /><div style="color:hsl(40 2% 52%);font-size:12px">Starting…</div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

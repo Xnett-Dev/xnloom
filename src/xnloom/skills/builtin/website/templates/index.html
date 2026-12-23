@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Replace SITE_URL with the full https address of the site; canonical and og:image must be absolute. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Bakery – fresh bread every morning</title>
+  <meta name="description" content="Example Bakery bakes bread and pastries every morning. Opening hours, address and how to reach us.">
+  <link rel="canonical" href="SITE_URL/">
+  <meta property="og:title" content="Example Bakery">
+  <meta property="og:description" content="Fresh bread every morning.">
+  <meta property="og:image" content="SITE_URL/images/shop.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <p class="brand">Example Bakery</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#hours">Opening hours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Fresh bread every morning</h1>
+    <img src="images/shop.webp" alt="The bakery counter with loaves on wooden shelves" width="1200" height="600">
+    <section id="hours">
+      <h2>Opening hours</h2>
+      <p>Monday to Saturday 07:00–17:00. Closed on Sundays.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <address>1 Example Street, Exampletown · <a href="tel:+15550100">+1 555 0100</a></address>
+      <form action="/contact" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>© Example Bakery</p>
+  </footer>
+</body>
+</html>

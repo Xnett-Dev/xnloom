@@ -1,0 +1,61 @@
+# A tag v<version> makes a DRAFT release with the packages, their contents list (SBOM) and checksums. Nothing is published by
+# this workflow: the maintainer reads the draft and publishes it by hand. Versions with a, b or rc (0.2.0b1) are beta and become
+# pre-releases; versions without are stable. A release of a private repository is only visible to its members.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write      # to create the draft release; nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - name: The tag is the version in the code
+        id: version
+        run: |
+          tag=${GITHUB_REF_NAME#v}
+          code=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/xnloom/__init__.py)
+          [ "$tag" = "$code" ] || { echo "::error::tag v$tag but src/xnloom/__init__.py says $code"; exit 1; }
+          case $tag in *dev*) echo "::error::development versions are not released"; exit 1 ;; esac
+          case $tag in *a[0-9]*|*b[0-9]*|*rc[0-9]*) echo "channel=beta" >> "$GITHUB_OUTPUT" ;; *) echo "channel=stable" >> "$GITHUB_OUTPUT" ;; esac
+      - name: Free disk space (the runner has about 14 GB free; the .deb builds for three releases need more)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - run: packaging/build-rpm.sh 1 fedora
+      - run: packaging/build-rpm.sh 1 el10
+      - run: podman system prune -af && df -h /     # the RPM build images are not needed for the .deb builds
+      - name: .deb for Debian 13, Ubuntu 24.04 and 26.04 (xnloom + xnloom-desktop), one release at a time
+        run: |
+          for target in debian13 ubuntu24.04 ubuntu26.04; do
+            packaging/build-deb.sh 1 "$target"
+            packaging/test-deb.sh "$target"
+            podman system prune -af >/dev/null; df -h / | tail -1
+          done
+      - run: packaging/scan.sh dist
+      - name: Normalize release asset filenames
+        run: |
+          # GitHub replaces tildes in uploaded asset filenames. Use those names in SHA256SUMS.
+          for package in dist/*.rpm dist/*.deb; do
+            name=${package##*/}
+            asset=${name//\~/.}
+            if [[ "$asset" != "$name" ]]; then
+              test ! -e "dist/$asset"
+              mv -- "$package" "dist/$asset"
+            fi
+          done
+      - run: (cd dist && sha256sum *.rpm *.deb xnloom.cdx.json > SHA256SUMS)
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          { echo "Channel: ${{ steps.version.outputs.channel }}"; echo; echo "## Changes"; git log --no-merges --format='- %s' ${previous:+$previous..}"$GITHUB_REF_NAME"; } > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.rpm dist/*.deb dist/xnloom.cdx.json dist/SHA256SUMS --draft --verify-tag \
+            --title "xnloom ${GITHUB_REF_NAME#v}" --notes-file notes.md ${{ steps.version.outputs.channel == 'beta' && '--prerelease' || '' }}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1150f0"/><stop offset=".5" stop-color="#19a9ff"/><stop offset="1" stop-color="#1cc4ff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b50e8"/><stop offset=".5" stop-color="#22a6ff"/><stop offset="1" stop-color="#0a55ea"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0530c8"/><stop offset=".5" stop-color="#2b86ff"/><stop offset="1" stop-color="#0636d8"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#0a3fc4"/><stop offset=".45" stop-color="#1cb4ff"/><stop offset="1" stop-color="#0b46ee"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-width="13.5" stroke-linejoin="round">
+    <path stroke="url(#a)" d="M19 5.500 45.500 31.500Q50 36 54.500 31.500L81 5.500"/>
+    <path stroke="url(#d)" d="M19 86.500 45.500 60.500Q50 56 54.500 60.500L81 86.500"/>
+    <path stroke="url(#b)" d="M5.500 18.500 28.500 41Q33.500 46 28.500 51L5.500 73.500"/>
+    <path stroke="url(#c)" d="M94.500 18.500 71.500 41Q66.500 46 71.500 51L94.500 73.500"/>
+  </g>
+</svg>

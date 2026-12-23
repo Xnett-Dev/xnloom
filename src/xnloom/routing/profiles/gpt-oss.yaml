@@ -1,0 +1,10 @@
+name: gpt-oss
+title: gpt-oss
+version: 1.0.0
+match: ["gpt-oss*"]
+context: 131072
+sampling: {temperature: 1.0, top_p: 1.0}
+source: https://github.com/openai/gpt-oss
+notes: >-
+  Needs the harmony format, which its server's chat template provides. Reasoning effort (low, medium, high) is set in the
+  system prompt. The window is from the model's configuration; the card does not state it.

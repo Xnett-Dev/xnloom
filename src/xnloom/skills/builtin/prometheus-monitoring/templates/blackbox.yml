@@ -1,0 +1,10 @@
+# /etc/blackbox_exporter/blackbox.yml — the http_2xx module used by the blackbox-http job
+modules:
+  http_2xx:
+    prober: http
+    timeout: 10s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: []        # 2xx
+      follow_redirects: true
+      fail_if_not_ssl: false

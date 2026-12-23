@@ -1,0 +1,12 @@
+name: Something does not work
+description: A bug in xnloom
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you did, what you expected and what happened instead." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, description: "xnloom --version" }
+  - type: input
+    attributes: { label: System and model server, placeholder: "Fedora 45, Ollama 0.13 with qwen3:8b" }
+  - type: textarea
+    attributes: { label: Log, description: "Remove anything private first: addresses, keys, file contents.", render: text }

@@ -1,0 +1,8 @@
+name: qwen3.8
+title: Qwen3.8
+version: 1.0.0
+match: ["qwen3.8*"]
+context: 262144
+sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0, presence_penalty: 0, repeat_penalty: 1.0}
+source: https://huggingface.co/Qwen/Qwen3.8-27B
+notes: Thinking is on by default; these are the publisher's values for thinking (without it temperature 0.7, top_p 0.8, presence_penalty 1.5).

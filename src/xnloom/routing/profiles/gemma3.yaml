@@ -1,0 +1,10 @@
+name: gemma3
+title: Gemma 3
+version: 1.0.0
+match: ["gemma3:*", "gemma-3-*"]
+context: 131072
+source: https://gemma.ai/models/gemma-3/
+notes: >-
+  No sampling: the publisher's own values could not be read (the repository needs a sign-in) and values from copies are not used
+  here. The 1B and 270M models have 32768 tokens. It has no system role; its chat template puts the instructions in the first
+  message.

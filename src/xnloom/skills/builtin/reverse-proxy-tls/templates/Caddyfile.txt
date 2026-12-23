@@ -1,0 +1,22 @@
+# Caddy gets and renews the certificates itself and redirects HTTP to HTTPS. Ports 80 and 443 must reach it.
+# Check with: caddy validate --config Caddyfile ; then reload with: caddy reload --config Caddyfile (or systemctl reload caddy)
+{
+	email admin@example.com
+}
+
+example.com, www.example.com {
+	root * /var/www/example.com
+	file_server
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+app.example.com {
+	reverse_proxy 127.0.0.1:8080
+}

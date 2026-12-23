@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="635" viewBox="0 0 900 635" role="img" aria-labelledby="title">
+<title id="title">Cross-language edits — Python + TypeScript   /   12 trials</title>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="900" height="635" rx="14" fill="#0a0a0a"/>
+<rect x="0" y="0" width="900" height="4" rx="0" fill="#0da2e7"/>
+<g transform="translate(26 25) scale(.36)">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1150f0"/><stop offset=".5" stop-color="#19a9ff"/><stop offset="1" stop-color="#1cc4ff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b50e8"/><stop offset=".5" stop-color="#22a6ff"/><stop offset="1" stop-color="#0a55ea"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0530c8"/><stop offset=".5" stop-color="#2b86ff"/><stop offset="1" stop-color="#0636d8"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#0a3fc4"/><stop offset=".45" stop-color="#1cb4ff"/><stop offset="1" stop-color="#0b46ee"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-width="13.5" stroke-linejoin="round">
+    <path stroke="url(#a)" d="M19 5.500 45.500 31.500Q50 36 54.500 31.500L81 5.500"/>
+    <path stroke="url(#d)" d="M19 86.500 45.500 60.500Q50 56 54.500 60.500L81 86.500"/>
+    <path stroke="url(#b)" d="M5.500 18.500 28.500 41Q33.500 46 28.500 51L5.500 73.500"/>
+    <path stroke="url(#c)" d="M94.500 18.500 71.500 41Q66.500 46 71.500 51L94.500 73.500"/>
+  </g>
+</g>
+<text x="74" y="50" font-size="24" font-weight="700" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<text x="184" y="49" font-size="21" font-weight="400" fill="#a6a4a0" text-anchor="start">/</text>
+<text x="208" y="49" font-size="21" font-weight="700" fill="#e9e9e7" text-anchor="start">Cross-language edits</text>
+<text x="874" y="48" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">Python + TypeScript   /   12 trials</text>
+<rect x="24" y="75" width="852" height="1" rx="0" fill="#383838"/>
+<rect x="24" y="94" width="278" height="114" rx="9" fill="#121212"/>
+<text x="40" y="122" font-size="16" font-weight="400" fill="#a6a4a0" text-anchor="start">Median time</text>
+<text x="40" y="162" font-size="28" font-weight="700" fill="#e9e9e7" text-anchor="start">13.40 s</text>
+<text x="284" y="161" font-size="19" font-weight="700" fill="#35b7f3" text-anchor="end">−50%</text>
+<text x="40" y="191" font-size="15" font-weight="400" fill="#a7b2be" text-anchor="start">Build 31   26.75 s</text>
+<rect x="311" y="94" width="278" height="114" rx="9" fill="#121212"/>
+<text x="327" y="122" font-size="16" font-weight="400" fill="#a6a4a0" text-anchor="start">Tool calls</text>
+<text x="327" y="162" font-size="28" font-weight="700" fill="#e9e9e7" text-anchor="start">57</text>
+<text x="571" y="161" font-size="19" font-weight="700" fill="#35b7f3" text-anchor="end">−58%</text>
+<text x="327" y="191" font-size="15" font-weight="400" fill="#a7b2be" text-anchor="start">Build 31   135</text>
+<rect x="598" y="94" width="278" height="114" rx="9" fill="#121212"/>
+<text x="614" y="122" font-size="16" font-weight="400" fill="#a6a4a0" text-anchor="start">Input tokens</text>
+<text x="614" y="162" font-size="28" font-weight="700" fill="#e9e9e7" text-anchor="start">323,417</text>
+<text x="858" y="161" font-size="19" font-weight="700" fill="#35b7f3" text-anchor="end">−66%</text>
+<text x="614" y="191" font-size="15" font-weight="400" fill="#a7b2be" text-anchor="start">Build 31   948,825</text>
+<text x="24" y="249" font-size="20" font-weight="700" fill="#e9e9e7" text-anchor="start">Time by trial</text>
+<circle cx="470" cy="243" r="6" fill="#a7b2be"/>
+<text x="485" y="249" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Build 31</text>
+<circle cx="606" cy="243" r="6" fill="#2bb3f3"/>
+<text x="621" y="249" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Candidate</text>
+<text x="875" y="249" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">Seconds</text>
+<rect x="192" y="278" width="1" height="256" rx="0" fill="#242424"/>
+<text x="192" y="553" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="middle">0</text>
+<rect x="313" y="278" width="1" height="256" rx="0" fill="#242424"/>
+<text x="313" y="553" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="middle">10</text>
+<rect x="434" y="278" width="1" height="256" rx="0" fill="#242424"/>
+<text x="434" y="553" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="middle">20</text>
+<rect x="555" y="278" width="1" height="256" rx="0" fill="#242424"/>
+<text x="555" y="553" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="middle">30</text>
+<rect x="676" y="278" width="1" height="256" rx="0" fill="#242424"/>
+<text x="676" y="553" font-size="14" font-weight="400" fill="#a6a4a0" text-anchor="middle">40</text>
+<text x="24" y="309" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<text x="163" y="309" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R1</text>
+<rect x="345.7" y="302" width="159.7" height="4" rx="0" fill="#383838"/>
+<circle cx="345.7" cy="304" r="7" fill="#2bb3f3"/>
+<circle cx="505.4" cy="304" r="6" fill="#a7b2be"/>
+<text x="783" y="309" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">25.9</text>
+<text x="874" y="309" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">12.7</text>
+<text x="163" y="346" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R2</text>
+<rect x="362.6" y="339" width="177.9" height="4" rx="0" fill="#383838"/>
+<circle cx="362.6" cy="341" r="7" fill="#2bb3f3"/>
+<circle cx="540.5" cy="341" r="6" fill="#a7b2be"/>
+<text x="783" y="346" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">28.8</text>
+<text x="874" y="346" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">14.1</text>
+<text x="163" y="383" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R3</text>
+<rect x="438.8" y="376" width="87.2" height="4" rx="0" fill="#383838"/>
+<circle cx="438.8" cy="378" r="7" fill="#2bb3f3"/>
+<circle cx="526.0" cy="378" r="6" fill="#a7b2be"/>
+<text x="783" y="383" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">27.6</text>
+<text x="874" y="383" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">20.4</text>
+<text x="24" y="444" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="start">LayerSmith</text>
+<text x="163" y="444" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R1</text>
+<rect x="337.2" y="437" width="338.8" height="4" rx="0" fill="#383838"/>
+<circle cx="337.2" cy="439" r="7" fill="#2bb3f3"/>
+<path fill="#a7b2be" d="M668 433l10 6-10 6z"/>
+<text x="783" y="444" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">› 179.2</text>
+<text x="874" y="444" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">12.0</text>
+<text x="163" y="481" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R2</text>
+<rect x="333.6" y="474" width="54.4" height="4" rx="0" fill="#383838"/>
+<circle cx="333.6" cy="476" r="7" fill="#2bb3f3"/>
+<circle cx="388.0" cy="476" r="6" fill="#a7b2be"/>
+<text x="783" y="481" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">16.2</text>
+<text x="874" y="481" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">11.7</text>
+<text x="163" y="518" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">R3</text>
+<rect x="415.9" y="511" width="24.1" height="4" rx="0" fill="#383838"/>
+<circle cx="440.0" cy="513" r="7" fill="#2bb3f3"/>
+<circle cx="415.9" cy="513" r="6" fill="#a7b2be"/>
+<text x="783" y="518" font-size="17" font-weight="700" fill="#a7b2be" text-anchor="end">18.5</text>
+<text x="874" y="518" font-size="17" font-weight="700" fill="#2bb3f3" text-anchor="end">20.5</text>
+<rect x="24" y="571" width="852" height="1" rx="0" fill="#383838"/>
+<circle cx="32" cy="600" r="5" fill="#29bc5f"/>
+<text x="46" y="606" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">6/6 independent checks passed on both versions</text>
+<text x="875" y="606" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">›   One trial exceeded 40 s</text>
+</g></svg>

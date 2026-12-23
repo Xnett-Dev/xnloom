@@ -1,0 +1,6 @@
+name: gemma3-small
+title: Gemma 3 1B and 270M
+version: 1.0.0
+match: ["gemma3:1b*", "gemma3:270m*", "gemma-3-1b*", "gemma-3-270m*"]
+context: 32768
+source: https://gemma.ai/models/gemma-3/

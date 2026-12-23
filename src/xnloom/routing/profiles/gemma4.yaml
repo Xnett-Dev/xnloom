@@ -1,0 +1,8 @@
+name: gemma4
+title: Gemma 4
+version: 1.0.1
+match: ["gemma4*", "gemma-4-*"]
+context: 262144
+sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}
+source: https://huggingface.co/google/gemma-4-31B-it
+notes: The publisher gives these values for all uses. Thinking is turned on in the system prompt, which xnloom does not do.

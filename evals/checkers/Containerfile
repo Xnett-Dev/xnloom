@@ -1,0 +1,7 @@
+# The programs that judge what the model wrote in the domain cases of evals/run.py, each one the real program's own check
+# (nginx -t, named-checkzone, sshd -t, shellcheck, nft, postfix check, promtool, ansible-lint ...). Nothing of it is installed on the
+# machine that runs the evaluation.
+#   podman build -t xnloom-checkers evals/checkers
+FROM docker.io/library/alpine:3.25
+RUN apk add --no-cache nginx bind unbound nsd openssh-server shellcheck caddy openssl yamllint nftables postfix dovecot prometheus ansible-core ansible-lint \
+    && ssh-keygen -A >/dev/null

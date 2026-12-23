@@ -1,0 +1,10 @@
+# site.yml — apply the role. Check: ansible-playbook -i localhost, -c local site.yml --syntax-check ; ansible-lint site.yml
+- name: Time sync
+  hosts: all
+  become: true
+  roles:
+    - role: chrony
+      vars:
+        chrony_servers:
+          - 0.pool.ntp.org
+          - 1.pool.ntp.org

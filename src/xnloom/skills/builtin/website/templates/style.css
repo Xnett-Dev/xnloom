@@ -1,0 +1,15 @@
+/* Mobile first; system fonts; visible focus; respects reduced motion. */
+:root { --text: #1d1d1f; --bg: #fffdf8; --accent: #8a3b12; --max: 60rem; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: var(--text); background: var(--bg); }
+header, main, footer { max-width: var(--max); margin: 0 auto; padding: 1rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+form { display: grid; gap: .5rem; max-width: 30rem; }
+input, textarea, button { font: inherit; padding: .5rem; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: .25rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

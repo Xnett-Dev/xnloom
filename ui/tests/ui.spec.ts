@@ -1,0 +1,653 @@
+import { type Page, expect, test } from '@playwright/test'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+/** A file the test server leaves in its folder (playwright.config.ts makes it and names it). */
+const fromServer = (name: string) => readFileSync(join(process.env.XNLOOM_UI_HOME!, name), 'utf8')
+
+const open = async (page: Page) => {
+  const problems: string[] = []
+  page.on('pageerror', e => problems.push(e.message))
+  page.on('console', m => { if (m.type() === 'error') problems.push(m.text()) })
+  await page.goto('/#token=test-token')
+  // Loaded: the models are known (a later test adds one). "0 models available" is shown while the window still loads.
+  await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+  expect(page.url()).not.toContain('token')
+  return problems
+}
+const ask = async (page: Page, text: string) => { await page.getByLabel('Message', { exact: true }).fill(text); await page.keyboard.press('Enter') }
+
+test('the home page shows the real state and starts a session', async ({ page }) => {
+  const problems = await open(page)
+  await expect(page.getByTitle('2 models available')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'xnloom', exact: true })).toBeVisible()
+  await expect(page.getByText('Standalone Mode')).toBeVisible()
+  await page.screenshot({ path: 'test-results/home.png' })
+  await ask(page, 'Good morning')
+  await expect(page.getByText('You said: Good morning')).toBeVisible()
+  await expect(page.getByLabel('Title')).toHaveValue('Good morning')
+  await page.getByLabel('How this was answered').click()
+  await expect(page.getByText('Runs on', { exact: true })).toBeVisible()
+  await page.screenshot({ path: 'test-results/chat.png' })
+  await page.reload()
+  await page.getByRole('button', { name: 'Sessions', exact: true }).click()
+  await page.getByRole('button', { name: /^Good morning/ }).click()
+  await expect(page.getByText('You said: Good morning')).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+test('the name is shown as the brand sets it, on every page', async ({ page, request }) => {
+  const problems = await open(page)
+  await expect(page).toHaveTitle('xnloom')
+  const look = (selector: string) => page.locator(selector).first().evaluate(e => {
+    const s = getComputedStyle(e)
+    return { text: e.textContent, family: s.fontFamily, weight: s.fontWeight, spacing: parseFloat(s.letterSpacing) / parseFloat(s.fontSize), color: s.color }
+  })
+  const side = await look('.side .brand .wordmark')
+  expect(side).toMatchObject({ text: 'xnloom', weight: '600' })
+  expect(side.family).toContain('Space Grotesk')
+  expect(side.spacing).toBeCloseTo(-0.04, 3)
+  expect(side.color).toBe(await page.evaluate(() => getComputedStyle(document.body).color))
+  expect(await look('.home h1 .wordmark')).toMatchObject({ text: 'xnloom', weight: '700' })
+  expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('600 16px "Space Grotesk Variable"') })).toBe(true)
+  await expect(page.locator('.home h2')).toHaveText('Your models. Your memory. Your intelligence.')
+  await expect(page.locator('.maker')).toHaveAttribute('title', 'xnloom, by Xnett')
+  // Every spelling of the name on every page is the lower-case one.
+  for (const name of ['Sessions', 'Projects', 'Skills', 'Models', 'Memory', 'Settings']) {
+    await page.getByRole('button', { name, exact: true }).click()
+    await expect(page.locator('.main .scroll')).not.toBeEmpty()
+    const spelled = (await page.locator('body').innerText()).match(/xnloom/gi) ?? []
+    expect(spelled.filter(n => n !== 'xnloom'), name).toEqual([])
+  }
+  const splash = await (await request.get('/wordmark.svg')).text()
+  expect(splash).toContain('aria-label="xnloom"')
+  await page.getByRole('button', { name: 'Sessions', exact: true }).click()
+  await page.screenshot({ path: 'test-results/brand.png' })
+  expect(problems).toEqual([])
+})
+
+test('the performance part shows the pace while the model writes, then what was measured', async ({ page }) => {
+  const problems = await open(page)
+  const part = page.locator('.context').getByRole('region', { name: 'Performance' })
+  await ask(page, 'measured, please')
+  await expect(part.locator('.stats')).toContainText(/Speed, live≈ \d+(\.\d)? tok\/s/)
+  await page.screenshot({ path: 'test-results/performance-live.png' })
+  await expect(page.getByText(/piece149/)).toBeVisible()
+  // The model server's own times: 20 tokens in 1 s, the 100 tokens of the prompt in 50 ms
+  await expect(part.locator('.stats')).toContainText('Speed20.0 tok/s')
+  await expect(part.locator('.stats')).toContainText('Prompt2000 tok/s')
+  await expect(part.locator('.stats')).toContainText('Costfree local')
+  await expect(part.getByText('Speed, live')).toHaveCount(0)
+  await expect(part.getByTitle('Measured by the model server')).toBeVisible()
+  await expect(part.getByRole('meter', { name: 'Context used' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/performance.png' })
+  await page.reload()
+  await page.getByRole('button', { name: 'Sessions', exact: true }).click()
+  await page.getByRole('main').getByRole('button', { name: /measured, please/ }).click()
+  await expect(page.getByText(/piece149/)).toBeVisible()
+  await expect(part.locator('.stats')).toContainText('Speed20.0 tok/s')
+  expect(problems).toEqual([])
+})
+
+test('a model answer cannot run code or load pictures', async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', r => asked.push(r.url()))
+  const problems = await open(page)
+  await ask(page, 'dangerous')
+  await expect(page.locator('.code')).toContainText("print('hi')")
+  expect(await page.evaluate(() => (window as any).hacked)).toBeUndefined()
+  await expect(page.locator('a[href^="javascript"]')).toHaveCount(0)
+  expect(asked.filter(u => u.includes('tracker'))).toEqual([])
+  expect(problems).toEqual([])
+})
+
+test('the status card says what the harness does now, for how long, and every step so far', async ({ page }) => {
+  const problems = await open(page)
+  await ask(page, 'Write until I stop it')
+  const card = page.locator('.status-card')
+  await expect(card.getByText('Writing the answer')).toBeVisible()
+  await expect(card.locator('.status-head .status-time')).toHaveText(/^\d+\.\ds$/)
+  await expect(card.locator('.status-who')).toHaveText(/^assistant · .+/)
+  await card.getByRole('button', { name: 'Show the steps' }).click()
+  const steps = card.locator('.status-steps li')
+  await expect(steps.filter({ hasText: 'Choosing the model' })).toHaveCount(1)
+  await expect(steps.filter({ hasText: 'Reading memory and skills' })).toHaveCount(1)
+  await expect(steps.filter({ hasText: /^Asking \S+/  })).toHaveCount(1)
+  await expect(steps.filter({ hasText: 'In all' })).toHaveCount(1)
+  await page.screenshot({ path: 'test-results/status-card.png' })
+  await page.getByLabel('Stop', { exact: true }).click()
+  await expect(page.getByText('Stopped', { exact: true })).toBeVisible()
+  await expect(card).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
+test('a running answer can be stopped, edited and answered again', async ({ page }) => {
+  await open(page)
+  await ask(page, 'Write until I stop it')
+  await expect(page.getByText(/word3 /)).toBeVisible()
+  await page.getByLabel('Stop', { exact: true }).click()
+  await expect(page.getByText('Stopped', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.getByText('You said: Continue from where you stopped')).toBeVisible()
+  await page.getByLabel('Edit the message', { exact: true }).first().click()
+  await page.locator('form textarea').first().fill('quick')
+  await page.getByRole('button', { name: 'Send again' }).click()
+  await expect(page.getByText('You said: quick')).toBeVisible()
+  await expect(page.getByText(/word3 /)).toHaveCount(0)
+})
+
+const inProject = async (page: Page, request: any) => {
+  const { workspaces } = await (await request.get('/harness/v1/workspaces', { headers: { Authorization: 'Bearer test-token' } })).json()
+  if (!workspaces.length) {
+    const path = fromServer('project-path')
+    page.once('dialog', d => d.accept(path))
+    await page.getByRole('button', { name: 'Start a new project' }).click()
+  } else {
+    await page.getByLabel('Assistant and folder').click()
+    await page.getByRole('button', { name: /^demo-project/ }).click()
+  }
+  await expect(page.locator('.context').getByText('demo-project').first()).toBeVisible()
+}
+
+test('a change in a project waits for the user', async ({ page, request }) => {
+  await open(page)
+  await inProject(page, request)
+  await ask(page, 'Please write a file')
+  const question = page.getByRole('region', { name: 'Approval' })
+  await expect(question).toContainText('+Hello')
+  await page.screenshot({ path: 'test-results/approval.png' })
+  // Open the steps after the stream finishes but before the saved turn replaces it.
+  let release!: () => void
+  const refresh = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/harness/v1/sessions/*', async route => {
+    if (route.request().method() !== 'GET') return route.continue()
+    const response = await route.fetch()
+    if ((await response.json()).turns?.at(-1)?.status === 'completed') await refresh
+    await route.fulfill({ response })
+  })
+  const toggle = page.getByRole('button', { name: '1 step', exact: true })
+  const write = page.getByRole('button', { name: /write file.*hello\.txt/ })
+  try {
+    await question.getByRole('button', { name: 'Yes, once' }).click()
+    await expect(page.getByText('The file is written.')).toBeVisible()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+    await expect(write.locator('.lucide-check')).toBeVisible()
+    await write.click()
+  } finally {
+    release()
+  }
+  await expect(page.getByRole('group', { name: 'Changed files' })).toBeVisible()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(write).toHaveAttribute('aria-expanded', 'true')
+  await expect(write.locator('.lucide-check')).toBeVisible()
+  await toggle.click()
+  await expect(write).toBeHidden()
+  await toggle.click()
+  await expect(write).toHaveAttribute('aria-expanded', 'true')
+  await write.click()
+  await expect(write).toHaveAttribute('aria-expanded', 'false')
+  await expect(write.locator('.lucide-check')).toBeVisible()
+  // A file was changed: the harness looked for the project's tests before the answer, and says what it found.
+  await page.getByLabel('How this was answered').last().click()
+  await expect(page.getByText('No tests were found in this project.')).toBeVisible()
+})
+
+test('a step opened during the answer stays visible after the session refresh', async ({ page, request }) => {
+  await open(page)
+  await inProject(page, request)
+  await ask(page, 'Please follow along')
+  const row = page.locator('.steps .step').filter({ hasText: 'read file' })
+  await expect(page.getByText(/Paragraph 0 /)).toBeVisible()
+  await row.getByRole('button').click()
+  // Mark the saved turn so the assertions cannot pass against the live one.
+  await page.route('**/harness/v1/sessions/*', async route => {
+    if (route.request().method() !== 'GET') return route.continue()
+    const response = await route.fetch({ maxRetries: 1 })
+    const json = await response.json()
+    if (json.turns?.at(-1)?.status === 'completed') json.title = 'Saved turn'
+    await route.fulfill({ response, json })
+  })
+  await expect(page.locator('.status-card')).toBeVisible()
+  await expect(page.getByLabel('Title', { exact: true })).toHaveValue('Saved turn', { timeout: 15_000 })
+  await expect(row.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
+  await expect(row.locator('pre.out').first()).toContainText('README.md')
+})
+
+test('the tests before an answer can be switched off', async ({ page, request }) => {
+  const problems = await open(page)
+  await page.getByRole('navigation').getByRole('button', { name: 'Projects', exact: true }).click()
+  const box = page.getByRole('checkbox', { name: /^Run the tests before the answer/ })
+  await expect(box).toBeChecked()
+  await box.click()      // the box follows the harness's setting, once it is saved
+  await expect(box).not.toBeChecked()
+  const settings = await (await request.get('/harness/v1/settings', { headers: { Authorization: 'Bearer test-token' } })).json()
+  expect(settings.check_tests).toBe(false)
+  await box.click()
+  await expect(box).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a plan, the changed files, and the way back', async ({ page, request }) => {
+  const problems = await open(page)
+  await inProject(page, request)
+  await ask(page, 'Do it with a plan')
+  const plan = page.getByRole('region', { name: 'Plan' })
+  await expect(plan).toContainText('0 of 2 done')
+  for (const file of ['docs/notes.md', 'main.py']) {
+    const question = page.getByRole('region', { name: 'Approval' })
+    await expect(question).toContainText(file)
+    await question.getByRole('button', { name: 'Yes, once' }).click()
+  }
+  await expect(page.getByText('Both files are ready.')).toBeVisible()
+  await expect(plan).toContainText('2 of 2 done')
+  const changed = page.getByRole('group', { name: 'Changed files' })
+  await expect(changed).toContainText('2 files changed +4 −1')
+  await changed.getByRole('button', { name: /main\.py \+1/ }).click()
+  await expect(changed.locator('.del')).toContainText("return 'one'")
+  await page.screenshot({ path: 'test-results/changed.png' })
+  page.on('dialog', d => d.accept())
+  await changed.getByRole('button', { name: 'Undo main.py' }).click()
+  await expect(changed).toContainText('put back')
+  await changed.getByRole('button', { name: 'Open' }).last().click()
+  await expect(page.locator('.cm-content')).toContainText("return 'one'")
+  expect(problems).toEqual([])
+})
+
+test('files are found, edited and committed', async ({ page, request }) => {
+  const problems = await open(page)
+  await inProject(page, request)
+  await page.keyboard.press('Control+k')
+  await page.getByRole('combobox').fill('deep')
+  await page.getByRole('option', { name: /src\/deep\.ts/ }).click()
+  const text = page.getByLabel('Text of src/deep.ts')
+  await expect(text).toContainText('export const more = 2')
+  await text.click()
+  await page.keyboard.press('Control+End')
+  await page.keyboard.type('// end')
+  await page.screenshot({ path: 'test-results/editor.png' })
+  await expect(page.getByTitle('Not saved')).toBeVisible()
+  await page.keyboard.press('Control+s')
+  await expect(page.getByTitle('Not saved')).toHaveCount(0)
+  const path = fromServer('project-path')
+  expect(readFileSync(join(path, 'src/deep.ts'), 'utf8')).toBe('export const deep = 1\r\nexport const more = 2\r\n// end')
+  // Someone else changes the file while it is being edited.
+  await page.keyboard.type(' mine')
+  writeFileSync(join(path, 'src/deep.ts'), 'theirs')
+  await page.keyboard.press('Control+s')
+  await expect(page.getByText(/changed by someone else/)).toBeVisible()
+  await page.getByRole('button', { name: 'Save mine over it' }).click()
+  await expect(page.getByTitle('Not saved')).toHaveCount(0)
+  expect(readFileSync(join(path, 'src/deep.ts'), 'utf8')).toContain('// end mine')
+  await page.getByRole('button', { name: 'README.md' }).click()
+  await page.getByRole('button', { name: 'Preview' }).click()
+  await expect(page.locator('.paper strong')).toHaveText('small')
+  await page.getByRole('tab', { name: 'Changes' }).click()
+  const bench = page.getByRole('region', { name: 'Workbench' })
+  await bench.getByRole('button', { name: 'src/deep.ts' }).click()
+  await expect(bench.locator('.diff')).toContainText('+// end mine')
+  await page.screenshot({ path: 'test-results/git.png' })
+  for (const other of await bench.getByRole('checkbox').all()) if (!(await other.getAttribute('aria-label'))!.includes('deep')) await other.uncheck()
+  await page.getByLabel('What the change does').fill('End the file')
+  await bench.getByRole('button', { name: 'Commit 1 file' }).click()
+  await expect(bench.locator('.commitrow').first()).toContainText('End the file')
+  expect(problems.filter(p => !p.includes('409'))).toEqual([])
+})
+
+test('a terminal in the folder goes on when the window is loaded again', async ({ page, request }) => {
+  const problems = await open(page)
+  await inProject(page, request)
+  await page.keyboard.press('Control+j')
+  await expect(page.locator('.xterm')).toBeVisible()
+  await page.keyboard.type('echo sum-$((40+2)); basename "$PWD"\n')
+  await expect(page.locator('.xterm-rows')).toContainText('sum-42')
+  await expect(page.locator('.xterm-rows')).toContainText('demo-project')
+  await page.screenshot({ path: 'test-results/terminal.png' })
+  await page.reload()
+  await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+  await inProject(page, request)
+  await page.keyboard.press('Control+j')
+  await expect(page.locator('.xterm-rows')).toContainText('sum-42')
+  await page.keyboard.type('exit\n')
+  await expect(page.locator('.xterm')).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
+test('search in a session, the small menu, and what the context shows', async ({ page }) => {
+  await open(page)
+  await ask(page, 'Find the needle here')
+  await expect(page.getByText('You said: Find the needle here')).toBeVisible()
+  await page.keyboard.press('Control+f')
+  await page.getByPlaceholder('Search in this session').fill('needle')
+  await expect(page.getByRole('search')).toContainText('1 of 2')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('search')).toContainText('2 of 2')
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Control+b')
+  await expect(page.getByRole('navigation').getByText('Projects')).toBeHidden()
+  await page.screenshot({ path: 'test-results/rail.png' })
+  await page.reload()
+  await expect(page.getByRole('navigation').getByText('Projects')).toBeHidden()
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click()
+  await expect(page.getByText('Search in this session')).toBeVisible()
+  await page.keyboard.press('Control+b')
+  await expect(page.getByRole('navigation').getByText('Projects')).toBeVisible()
+  await page.getByLabel('Choose what is shown').click()
+  await page.getByRole('checkbox', { name: 'Tools' }).uncheck()
+  await expect(page.locator('.context').getByText('Shell / Terminal')).toHaveCount(0)
+  await page.getByRole('checkbox', { name: 'Tools' }).check()
+  await expect(page.locator('.context').getByText('Shell / Terminal')).toBeVisible()
+})
+
+test('web search is chosen and tried in the settings', async ({ page }) => {
+  const problems = await open(page)
+  const searx = fromServer('searxng-url')
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click()
+  const service = page.getByLabel('Search service')
+  const form = page.locator('form', { has: service })
+  await expect(service).toHaveValue('')
+  await service.selectOption('Brave Search')
+  await expect(form.getByText('Get one at https://api-dashboard.search.brave.com. Your searches go to api.search.brave.com.')).toBeVisible()
+  await service.selectOption('SearXNG')
+  await form.getByLabel('SearXNG address').fill(searx)
+  await form.getByRole('button', { name: 'Save' }).click()
+  await form.getByRole('button', { name: 'Try it' }).click()
+  await expect(form.getByText('SearXNG found 2 pages, first: xnloom, by Xnett.')).toBeVisible()
+  await page.screenshot({ path: 'test-results/search.png' })
+  await service.selectOption('None')
+  await form.getByRole('button', { name: 'Save' }).click()
+  await expect(form.getByRole('button', { name: 'Try it' })).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
+test('every page opens, and two models can be compared', async ({ page }) => {
+  const problems = await open(page)
+  for (const name of ['Projects', 'Skills', 'Models', 'Memory', 'Settings']) {
+    await page.getByRole('navigation').getByRole('button', { name, exact: true }).click()
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+    await page.screenshot({ path: `test-results/${name}.png` })
+  }
+  await page.getByRole('navigation').getByRole('button', { name: 'Skills', exact: true }).click()
+  await expect(page.locator('.item', { hasText: 'git-workflow' })).toContainText(/v\d.* · needs /)
+  await page.getByRole('button', { name: 'Update', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'No skill has a source' })).toBeVisible()
+  await page.getByRole('navigation').getByRole('button', { name: 'Models', exact: true }).click()
+  const found = page.getByRole('region', { name: 'Found on this computer' })
+  await expect(found).toContainText('LM Studio')
+  await expect(found).toContainText('gemma-3:12b')
+  await found.getByRole('button', { name: 'Add' }).click()
+  await expect(found).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^lmstudio LM Studio .*Answers with 1 model/ })).toBeVisible()
+  await expect(page.locator('.item', { hasText: 'gemma-3:12b' }).getByRole('button', { name: 'Use' })).toBeVisible()
+  await page.getByRole('navigation').getByRole('button', { name: 'Memory', exact: true }).click()
+  await page.getByRole('button', { name: 'Add a fact' }).click()
+  await page.getByLabel('What it is about').fill('favourite colour')
+  await page.getByLabel('The fact').fill('Blue')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.locator('.item')).toContainText('favourite colour')
+  await page.getByRole('button', { name: /New session/ }).click()
+  await page.getByRole('button', { name: 'Compare models' }).click()
+  await page.getByLabel('Question').fill('Hi both')
+  await page.getByLabel('qwen3-coder:30b').check()
+  await page.getByLabel('small-model:4b').check()
+  await page.getByRole('button', { name: 'Compare', exact: true }).click()
+  await expect(page.getByText('You said: Hi both')).toHaveCount(2)
+  expect(problems).toEqual([])
+})
+
+test('a ChatGPT plan is added by signing in', async ({ page, context }) => {
+  // OpenAI's pages are not reached: only the harness's own answers about the sign-in are made up here.
+  let state = { state: 'waiting', problem: '' }
+  await context.route('https://auth.openai.com/**', route => route.fulfill({ body: 'the sign-in page' }))
+  await page.route('**/settings/providers/plan/sign-in', route => route.fulfill({ json: route.request().method() === 'POST' ? { ...state, url: 'https://auth.openai.com/api/accounts/authorize?x=1' } : state }))
+  await page.goto('/#token=test-token')
+  await page.getByRole('navigation').getByRole('button', { name: 'Models', exact: true }).click()
+  await page.getByRole('button', { name: 'Add a provider' }).click()
+  await page.getByLabel('Kind').selectOption({ label: 'ChatGPT plan' })
+  await expect(page.getByLabel(/API key|Address/)).toHaveCount(0)
+  await page.getByLabel('Name').fill('plan')
+  await page.screenshot({ path: 'test-results/chatgpt.png' })
+  const opened = context.waitForEvent('page')
+  await page.getByRole('button', { name: 'Continue with ChatGPT' }).click()
+  expect((await opened).url()).toContain('auth.openai.com')
+  const row = page.locator('.item', { hasText: 'plan' }).first()
+  await expect(row).toContainText('Continue in your browser.')
+  state = { state: 'failed', problem: 'you did not allow it' }
+  await expect(row).toContainText('Not signed in: you did not allow it')
+  page.on('dialog', d => d.accept())
+  await page.getByRole('button', { name: 'Remove plan' }).click()
+  await expect(page.getByRole('button', { name: 'Remove plan' })).toHaveCount(0)
+})
+
+test('the models page shows the model profiles and the models each is used for', async ({ page }) => {
+  await page.goto('/#token=test-token')
+  await page.getByRole('navigation').getByRole('button', { name: 'Models', exact: true }).click()
+  const profiles = page.getByRole('region', { name: 'Model profiles' })
+  await expect(profiles.locator('.item', { hasText: 'Qwen3-Coder' })).toContainText(/used by \S+\/qwen3-coder:30b/)
+  await expect(profiles.locator('.item', { hasText: 'Gemma 4' })).toHaveCount(0)        // no model of yours uses it, so it waits
+  await profiles.getByRole('button', { name: /Show all \d+ profiles/ }).click()
+  await expect(profiles.locator('.item', { hasText: 'Gemma 4' }).first()).toContainText('Built in')
+  await profiles.getByRole('button', { name: 'Add profiles' }).click()
+  await profiles.getByLabel('From').fill('/nowhere/at/all')
+  await profiles.getByRole('button', { name: 'Install' }).click()
+  await expect(page.getByText('/nowhere/at/all is not a folder')).toBeVisible()
+  await profiles.screenshot({ path: 'test-results/profiles.png' })
+})
+
+test('it works on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#token=test-token')
+  await page.getByLabel('Open the menu').click()
+  await page.getByRole('button', { name: 'Models', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Models', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.screenshot({ path: 'test-results/phone.png' })
+})
+
+test('the desktop app finds its server again when it has been restarted', async ({ page }) => {
+  // As in the window: the first answer is the server from before a restart (its token is no longer valid).
+  await page.addInitScript(() => {
+    const w = window as any
+    w.asked = 0
+    w.__TAURI__ = {
+      core: { invoke: async (command: string) => command === 'server' ? { url: location.origin, token: ++w.asked === 1 ? 'old-token' : 'test-token' } : null },
+      window: { getCurrentWindow: () => ({ minimize() {}, toggleMaximize() {}, close() {} }) },
+    }
+  })
+  const problems: string[] = []
+  page.on('pageerror', e => problems.push(e.message))
+  await page.goto('/')
+  await expect(page.getByTitle(/[1-9]\d* models? available/)).toBeVisible()      // earlier tests may have added one
+  await expect(page.getByRole('button', { name: 'Minimise' })).toBeVisible()
+  await expect(page.locator('.titlebar .wordmark')).toHaveText('xnloom desktop')
+  await expect(page.locator('.home p').first()).toContainText('Welcome to xnloom desktop, the open-source AI harness from Xnett.')
+  expect(await page.evaluate(() => (window as any).asked)).toBe(2)
+  await ask(page, 'Good morning')
+  await expect(page.getByText('You said: Good morning')).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+// The sizes of screens the window must work on. Each is shown at its own size, and none makes the side panels eat the conversation.
+const SCREENS: [number, number, number][] = [[1280, 800, 1], [1366, 768, 1], [1920, 1080, 1], [2560, 1440, 1], [3440, 1440, 1], [3840, 2160, 1], [1440, 900, 2], [1920, 1080, 2]]
+
+// One test for each screen: each loads the window afresh, and a slow computer may need its own time for every one.
+for (const [width, height, scale] of SCREENS) {
+  test(`the window fits a screen of ${width} × ${height} at ${scale}×, at the same text size`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale })
+    const page = await context.newPage()
+    const problems: string[] = []
+    page.on('pageerror', e => problems.push(e.message))
+    await page.goto('/#token=test-token')
+    await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+    const seen = await page.evaluate(() => {
+      const width = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().width ?? 0
+      const main = document.querySelector('.main')!
+      const status = document.querySelector('.status')!
+      return {
+        root: getComputedStyle(document.documentElement).fontSize, side: width('.side'), context: width('.context'), main: width('.main'),
+        overflow: document.documentElement.scrollWidth - innerWidth, mainOverflow: main.scrollWidth - main.clientWidth,
+        status: status.getBoundingClientRect().height, statusOverflow: status.scrollWidth - status.clientWidth,
+        composer: document.querySelector('.composer')!.getBoundingClientRect().height,
+      }
+    })
+    const at = `${width}x${height}@${scale}`
+    expect(seen.root, at).toBe('13px')
+    expect(seen.side, at).toBeLessThanOrEqual(220)
+    expect(seen.context, at).toBeGreaterThan(240)
+    expect(seen.context, at).toBeLessThanOrEqual(300)
+    expect(seen.main / width, at).toBeGreaterThan(0.55)
+    expect(seen.overflow, at).toBeLessThanOrEqual(0)
+    expect(seen.mainOverflow, at).toBeLessThanOrEqual(0)
+    expect(seen.statusOverflow, at).toBeLessThanOrEqual(0)
+    expect(seen.status, at).toBeLessThanOrEqual(26)
+    expect(seen.composer, at).toBeGreaterThanOrEqual(72)
+    expect(seen.composer, at).toBeLessThanOrEqual(90)
+    await page.screenshot({ path: `test-results/size-${at}.png` })
+    expect(problems, at).toEqual([])
+    await context.close()
+  })
+}
+
+test('the appearance is kept, and Ctrl with + and − changes the size of everything', async ({ page }) => {
+  const problems = await open(page)
+  const root = () => page.evaluate(() => ({ size: getComputedStyle(document.documentElement).fontSize, theme: document.documentElement.dataset.theme, density: document.documentElement.dataset.density }))
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('button', { name: 'Comfortable' }).click()
+  await page.getByLabel('Theme').selectOption({ label: 'Light' })
+  const chat = page.getByRole('slider', { name: 'Chat text' })
+  await chat.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('output', { hasText: '16 px' })).toBeVisible()
+  expect(await root()).toEqual({ size: '13px', theme: 'light', density: 'comfortable' })
+  await page.screenshot({ path: 'test-results/light.png' })
+  await page.locator('body').click({ position: { x: 600, y: 10 } })
+  await page.keyboard.press('Control+=')
+  await expect(page.getByRole('button', { name: '110%' })).toBeVisible()
+  expect((await root()).size).toBe('14.3px')
+  await page.keyboard.press('Control+-')
+  await page.keyboard.press('Control+-')
+  await expect(page.getByRole('button', { name: '90%' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+  expect(await root()).toEqual({ size: '11.7px', theme: 'light', density: 'comfortable' })
+  await page.keyboard.press('Control+0')
+  await expect(page.getByRole('button', { name: '90%' })).toHaveCount(0)
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click()
+  await expect(page.locator('output', { hasText: '16 px' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reset appearance' }).click()
+  expect(await root()).toEqual({ size: '13px', theme: 'black', density: 'compact' })
+  await expect(page.locator('output', { hasText: '14 px' })).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+test('the side panels are made wider, folded and hidden, and stay so', async ({ page }) => {
+  const problems = await open(page)
+  const side = () => page.locator('.side').evaluate(e => Math.round(e.getBoundingClientRect().width))
+  expect(await side()).toBe(208)
+  const grip = page.getByRole('separator', { name: 'Width of the menu' })
+  const box = (await grip.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + 200)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2 + 60, box.y + 200, { steps: 5 })
+  await page.mouse.up()
+  expect(await side()).toBe(268)
+  const tools = page.locator('.context').getByRole('button', { name: /^Tools/ })
+  await tools.click()
+  await expect(tools).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('.context').getByText('Shell / Terminal')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+  expect(await side()).toBe(268)
+  await expect(page.locator('.context').getByText('Shell / Terminal')).toHaveCount(0)
+  await grip.dblclick()
+  expect(await side()).toBe(208)
+  await page.keyboard.press('Control+Shift+B')
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden()
+  await page.getByRole('button', { name: 'Show the menu' }).click()
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+  await page.getByRole('button', { name: 'Hide the context' }).first().click()
+  await expect(page.locator('.context')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTitle(/^[1-9]\d* models? available$/)).toBeVisible()
+  await expect(page.locator('.context')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Show the context' }).click()
+  await expect(page.locator('.context')).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+test('a folder on another computer is opened over SSH, and its terminal is there', async ({ page }) => {
+  const problems = await open(page)
+  await page.getByRole('navigation').getByRole('button', { name: 'Projects', exact: true }).click()
+  await page.getByRole('button', { name: 'Open a folder' }).click()
+  await page.getByRole('button', { name: /^On another computer/ }).click()
+  const reach = page.getByRole('dialog', { name: 'Open a folder on another computer' })
+  await reach.getByRole('textbox', { name: /^Computer/ }).fill('me@box')
+  await expect(reach.getByRole('textbox', { name: /^Name/ })).toHaveAttribute('placeholder', 'box')
+  await page.screenshot({ path: 'test-results/ssh-connect.png' })
+  await reach.getByRole('button', { name: 'Connect' }).click()
+  // The window is now xnloom's on that computer, and shows its folders by itself.
+  const choose = page.getByRole('dialog', { name: 'Choose a folder on box' })
+  await choose.getByRole('button', { name: 'work', exact: true }).click({ timeout: 20_000 })
+  await choose.getByRole('button', { name: 'app', exact: true }).click()
+  await expect(choose.getByRole('textbox', { name: 'Folder', exact: true })).toHaveValue(/other-computer\/work\/app$/)
+  await expect(choose.getByRole('button', { name: 'Up' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/ssh-folders.png' })
+  await choose.getByRole('button', { name: 'Open this folder' }).click()
+  const app = page.locator('.item', { hasText: 'other-computer/work/app' })
+  await expect(app).toBeVisible()
+  await expect(page.getByText('xnloom on box, over SSH')).toBeVisible()
+  await app.getByRole('button', { name: 'Work here' }).click()
+  await page.keyboard.press('Control+j')
+  await expect(page.locator('.xterm')).toBeVisible()
+  await page.keyboard.type('echo "at-$(basename "$PWD")"; echo "$HOME"\n')
+  await expect(page.locator('.xterm-rows')).toContainText('at-app')
+  await expect(page.locator('.xterm-rows')).toContainText('other-computer')
+  await page.screenshot({ path: 'test-results/ssh-terminal.png' })
+  await page.keyboard.type('exit\n')
+  await expect(page.locator('.xterm')).toHaveCount(0)
+  // Back on this computer, which never had that folder.
+  await page.locator('.conn').click()
+  await page.getByRole('button', { name: /^Local Harness/ }).click()
+  await expect(page.getByText('Standalone Mode')).toBeVisible()
+  await page.getByRole('navigation').getByRole('button', { name: 'Projects', exact: true }).click()
+  await expect(page.locator('.item', { hasText: 'other-computer' })).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
+test('the monitor in the menu shows what is measured, folds, and keeps what you chose', async ({ page }) => {
+  const problems = await open(page)
+  const monitor = page.getByLabel('Monitor', { exact: true })
+  await expect(monitor.getByText('This computer · harness')).toBeVisible()
+  await expect(monitor.getByRole('meter', { name: 'CPU' })).toBeVisible()
+  await expect(monitor.getByText(/^Round trip to the harness/)).toBeVisible()
+  await ask(page, 'Good evening')
+  await expect(page.getByText('You said: Good evening')).toBeVisible()
+  await monitor.getByRole('button', { name: 'Measure again now' }).click()
+  await expect(monitor.getByText('Model requests today')).toBeVisible()
+  await expect(monitor.getByText('This harness has no learning worker.', { exact: false })).toBeVisible()
+  // Health: each part, and what is wrong or off on a click.
+  await monitor.getByRole('button', { name: /^MCP/ }).click()
+  await expect(monitor.getByText('No MCP servers are set up')).toBeVisible()
+  await expect(monitor.getByRole('button', { name: /^Model providers/ })).toBeVisible()
+  // A section folds and stays folded; a section that is chosen away stays away.
+  const activity = monitor.getByRole('button', { name: /^Harness activity/ })
+  await activity.click()
+  await expect(activity).toHaveAttribute('aria-expanded', 'false')
+  await expect(monitor.getByText('Queued tasks')).toHaveCount(0)
+  await monitor.getByRole('button', { name: 'Choose what the monitor shows' }).click()
+  await page.getByRole('checkbox', { name: 'Self-learning' }).uncheck()
+  await page.getByRole('checkbox', { name: 'Disk' }).uncheck()
+  await page.keyboard.press('Escape')
+  await page.reload()
+  await expect(monitor.getByText('This computer · harness')).toBeVisible()
+  await expect(monitor.getByRole('button', { name: /^Harness activity/ })).toHaveAttribute('aria-expanded', 'false')
+  await expect(monitor.getByLabel('Self-learning')).toHaveCount(0)
+  await expect(monitor.getByRole('meter', { name: 'Disk' })).toHaveCount(0)
+  await page.screenshot({ path: 'test-results/monitor.png' })
+  // A figure leads to its page.
+  await monitor.getByRole('button', { name: /^Harness activity/ }).click()
+  await monitor.getByRole('button', { name: /^Models available/ }).click()
+  await expect(page.getByRole('heading', { name: 'Models', exact: true })).toBeVisible()
+  expect(problems).toEqual([])
+})

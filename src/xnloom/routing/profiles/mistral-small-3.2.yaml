@@ -1,0 +1,8 @@
+name: mistral-small-3.2
+title: Mistral Small 3.2
+version: 1.0.1
+match: ["mistral-small3.2*", "mistral-small-3.2-*"]
+context: 131072
+sampling: {temperature: 0.15}
+source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+notes: The publisher asks for a system prompt, which xnloom always sends. Window from the model's parameters; the card does not state it.

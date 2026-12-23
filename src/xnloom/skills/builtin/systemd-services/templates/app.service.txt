@@ -1,0 +1,34 @@
+# /etc/systemd/system/app.service — a long-running program as its own user, sandboxed.
+# Check: systemd-analyze verify app.service ; systemd-analyze security app.service
+[Unit]
+Description=Example app
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=app
+Group=app
+ExecStart=/opt/app/bin/app --listen 127.0.0.1:8080
+EnvironmentFile=-/etc/app/app.env
+StateDirectory=app
+WorkingDirectory=/var/lib/app
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+name: llama3
+title: Llama 3.1 and 3.3
+version: 1.0.0
+match: ["llama3.1*", "llama3.3*", "llama-3.1-*", "llama-3.3-*", "meta-llama-3.1-*"]
+context: 131072
+sampling: {temperature: 0.6, top_p: 0.9}
+source: https://github.com/meta-llama/llama-models/blob/main/models/llama3/generation.py
+notes: The defaults of Meta's reference code. The publisher recommends the 70B and larger models for conversation with tools.

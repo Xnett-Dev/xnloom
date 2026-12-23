@@ -1,0 +1,7 @@
+name: devstral
+title: Devstral Small
+version: 1.0.0
+match: ["devstral*"]
+context: 131072
+sampling: {temperature: 0.15}
+source: https://huggingface.co/mistralai/Devstral-Small-2507

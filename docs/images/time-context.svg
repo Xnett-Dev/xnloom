@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="521" viewBox="0 0 900 521" role="img" aria-labelledby="title">
+<title id="title">Time and context — 17 shared tasks   /   all 204 trials</title>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="900" height="521" rx="14" fill="#0a0a0a"/>
+<rect x="0" y="0" width="900" height="4" rx="0" fill="#0da2e7"/>
+<g transform="translate(26 25) scale(.36)">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1150f0"/><stop offset=".5" stop-color="#19a9ff"/><stop offset="1" stop-color="#1cc4ff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b50e8"/><stop offset=".5" stop-color="#22a6ff"/><stop offset="1" stop-color="#0a55ea"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0530c8"/><stop offset=".5" stop-color="#2b86ff"/><stop offset="1" stop-color="#0636d8"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#0a3fc4"/><stop offset=".45" stop-color="#1cb4ff"/><stop offset="1" stop-color="#0b46ee"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-width="13.5" stroke-linejoin="round">
+    <path stroke="url(#a)" d="M19 5.500 45.500 31.500Q50 36 54.500 31.500L81 5.500"/>
+    <path stroke="url(#d)" d="M19 86.500 45.500 60.500Q50 56 54.500 60.500L81 86.500"/>
+    <path stroke="url(#b)" d="M5.500 18.500 28.500 41Q33.500 46 28.500 51L5.500 73.500"/>
+    <path stroke="url(#c)" d="M94.500 18.500 71.500 41Q66.500 46 71.500 51L94.500 73.500"/>
+  </g>
+</g>
+<text x="74" y="50" font-size="24" font-weight="700" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<text x="184" y="49" font-size="21" font-weight="400" fill="#a6a4a0" text-anchor="start">/</text>
+<text x="208" y="49" font-size="21" font-weight="700" fill="#e9e9e7" text-anchor="start">Time and context</text>
+<text x="874" y="48" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="end">17 shared tasks   /   all 204 trials</text>
+<rect x="24" y="75" width="852" height="1" rx="0" fill="#383838"/>
+<text x="24" y="110" font-size="20" font-weight="700" fill="#e9e9e7" text-anchor="start">Wall time</text>
+<circle cx="490" cy="104" r="6" fill="#2bb3f3"/>
+<text x="505" y="110" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Model requests</text>
+<circle cx="705" cy="104" r="6" fill="#a7b2be"/>
+<text x="720" y="110" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Other time</text>
+<text x="24" y="149" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="149" y="135" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="135" width="355.4" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="149" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">77.4%</text>
+<text x="875" y="149" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">371.2 s</text>
+<text x="24" y="186" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="149" y="172" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="172" width="394.2" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="186" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">85.9%</text>
+<text x="875" y="186" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">547.4 s</text>
+<text x="24" y="223" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="149" y="209" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="209" width="101.7" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="223" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">22.2%</text>
+<text x="875" y="223" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">4,938.5 s</text>
+<text x="24" y="260" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="149" y="246" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="246" width="155.6" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="260" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">33.9%</text>
+<text x="875" y="260" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">538.4 s</text>
+<text x="24" y="324" font-size="20" font-weight="700" fill="#e9e9e7" text-anchor="start">Input tokens</text>
+<circle cx="490" cy="318" r="6" fill="#2bb3f3"/>
+<text x="505" y="324" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Cache hits</text>
+<circle cx="705" cy="318" r="6" fill="#a7b2be"/>
+<text x="720" y="324" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Uncached</text>
+<text x="24" y="363" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">xnloom</text>
+<rect x="149" y="349" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="349" width="399.3" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="363" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">87.0%</text>
+<text x="875" y="363" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">919,895</text>
+<text x="24" y="400" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Codex CLI</text>
+<rect x="149" y="386" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="386" width="417.3" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="400" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">90.9%</text>
+<text x="875" y="400" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">1,609,542</text>
+<text x="24" y="437" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">OpenCode</text>
+<rect x="149" y="423" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="423" width="454.5" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="437" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">99.0%</text>
+<text x="875" y="437" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">23,278,938</text>
+<text x="24" y="474" font-size="16" font-weight="400" fill="#e9e9e7" text-anchor="start">Aider</text>
+<rect x="149" y="460" width="459" height="15" rx="3" fill="#a7b2be"/>
+<rect x="149" y="460" width="212.3" height="15" rx="3" fill="#2bb3f3"/>
+<text x="693" y="474" font-size="16" font-weight="700" fill="#2bb3f3" text-anchor="end">46.2%</text>
+<text x="875" y="474" font-size="16" font-weight="700" fill="#e9e9e7" text-anchor="end">143,040</text>
+<rect x="24" y="283" width="852" height="1" rx="0" fill="#383838"/>
+<text x="24" y="507" font-size="15" font-weight="400" fill="#a6a4a0" text-anchor="start">Bars show the share of each total. Blue percentages refer to requests and cache hits.</text>
+</g></svg>

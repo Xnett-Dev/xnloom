@@ -1,0 +1,13 @@
+# /etc/systemd/system/restic-backup.service
+[Unit]
+Description=Nightly restic backup
+Wants=network-online.target
+After=network-online.target
+# OnFailure=notify-failure@%n.service   (a unit of your own that sends an alert)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/restic/env
+ExecStart=/usr/local/bin/restic-backup
+Nice=10
+IOSchedulingClass=idle

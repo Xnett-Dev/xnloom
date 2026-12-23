@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=xnloom desktop
+GenericName=AI harness
+Comment=Your models. Your memory. Your intelligence.
+Exec=xnloom-desktop
+Icon=xnloom
+Categories=Development;Utility;
+Keywords=xnloom;Xnett;AI;assistant;chat;agent;
+StartupWMClass=xnloom-desktop

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loomi" data-visual="thinking" data-motion="off" viewBox="-90 -86 180 190" width="180" height="190" role="img" aria-label="Loomi, thinking">
+<title>Loomi, thinking</title>
+<style>
+/* Loomi, the mascot of the harness: its poses and its motion. The same rules animate the figure in the app and in the SVG files
+   of brand/loomi (brand/loomi/make.py puts this file into them), so the two never drift apart.
+   Motion uses transform and opacity only. Every duration divides one cycle of 9.6 s and every figure is started at the same
+   point of it (--lm-delay), so a hundred figures run on the same keyframes in step. data-motion="off" stops all of it;
+   html[data-loomi-paused] (window hidden) and .lm-off (out of view) pause it. */
+.loomi { display: inline-block; flex: none; overflow: visible; vertical-align: middle; --lm-amp: 1; }
+.loomi .lm-float, .loomi .lm-bars, .loomi .lm-eye, .loomi .lm-pupil, .loomi .lm-arc, .loomi .lm-dots circle, .loomi .lm-shadow,
+.loomi .lm-happy, .loomi .lm-flat { transform-box: fill-box; transform-origin: center; }
+.loomi .lm-happy, .loomi .lm-flat, .loomi .lm-dots, .loomi .lm-arc { opacity: 0; }
+
+/* poses: what each state looks like without any motion */
+.loomi[data-visual=thinking] .lm-arc, .loomi[data-visual=working] .lm-arc, .loomi[data-visual=learning] .lm-arc { opacity: 1; }
+.loomi[data-visual=learning] .lm-arc { stroke-dasharray: 100 101; }
+.loomi[data-visual=completed] .lm-pupil, .loomi[data-visual=error] .lm-pupil, .loomi[data-visual=waiting] .lm-pupil { opacity: 0; }
+.loomi[data-visual=completed] .lm-happy, .loomi[data-visual=error] .lm-flat, .loomi[data-visual=waiting] .lm-dots { opacity: 1; }
+.loomi[data-visual=completed] .lm-ring { stroke: var(--loomi-light, #1cc4ff); }
+.loomi[data-visual=waiting] .lm-ring { stroke: var(--loomi-waiting, #f59f0a); stroke-width: 3; }
+.loomi[data-visual=error] .lm-ring { stroke: var(--loomi-error, #ec5151); stroke-width: 3; }
+.loomi[data-visual=error] .lm-bars { transform: rotate(-7deg); }
+
+/* motion */
+.loomi[data-motion=on] .lm-float { animation: lm-float 4.8s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on] .lm-shadow { animation: lm-shadow 4.8s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=idle] .lm-pupil { animation: lm-blink 9.6s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=thinking] .lm-eye { animation: lm-look 2.4s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=thinking] .lm-arc { animation: lm-spin 1.6s linear var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=working] .lm-bars { animation: lm-weave 1.2s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=working] .lm-arc { animation: lm-spin 1.2s linear var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=learning] .lm-arc { animation: lm-spin 3.2s linear var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=learning] .lm-pupil { animation: lm-breathe 3.2s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=waiting] .lm-dots circle { animation: lm-pulse 1.6s ease-in-out var(--lm-delay, 0s) infinite; }
+.loomi[data-motion=on][data-visual=completed] .lm-float { animation: lm-hop .6s ease-out 1; }
+.loomi[data-motion=on][data-visual=completed] .lm-shadow, .loomi[data-motion=on][data-visual=error] .lm-float,
+.loomi[data-motion=on][data-visual=error] .lm-shadow { animation: none; }
+.loomi[data-intensity=subtle] { --lm-amp: .5; }
+.loomi[data-intensity=lively] { --lm-amp: 1.6; }
+html[data-loomi-paused] .loomi *, .loomi.lm-off * { animation-play-state: paused !important; }
+
+@keyframes lm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--lm-amp) * -6px)); } }
+@keyframes lm-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.82); opacity: .6; } }
+@keyframes lm-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.12); } }
+@keyframes lm-look { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(calc(var(--lm-amp) * -5px)); } 75% { transform: translateX(calc(var(--lm-amp) * 5px)); } }
+@keyframes lm-spin { to { transform: rotate(1turn); } }
+@keyframes lm-weave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(calc(var(--lm-amp) * 6deg)); } 75% { transform: rotate(calc(var(--lm-amp) * -6deg)); } }
+@keyframes lm-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.78); } }
+@keyframes lm-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes lm-hop { 0% { transform: translateY(0); } 45% { transform: translateY(calc(var(--lm-amp) * -10px)); } 100% { transform: translateY(0); } }
+</style>
+<defs>
+<linearGradient id="lm-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1150f0"/><stop offset=".55" stop-color="#19a9ff"/><stop offset="1" stop-color="#1cc4ff"/></linearGradient>
+<radialGradient id="lm-e"><stop offset="0" stop-color="#0d2340"/><stop offset="1" stop-color="#06101d"/></radialGradient>
+</defs>
+<ellipse class="lm-shadow" cx="0" cy="96" rx="46" ry="5" fill="#19a9ff" fill-opacity=".18"/>
+<g class="lm-float">
+<g class="lm-bars"><g transform="rotate(45)">
+<rect x="-21" y="-78" width="42" height="156" rx="20" fill="url(#lm-g)"/>
+<rect x="-78" y="-21" width="156" height="42" rx="20" fill="url(#lm-g)"/>
+<path d="M-10 -71V-30M-70 -10H-30" stroke="#7fdcff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+</g></g>
+<circle class="lm-ring" r="32" fill="#0530c8" stroke="#35b7f3" stroke-width="2"/>
+<circle class="lm-arc" r="32" fill="none" stroke="#7fdcff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 167"/>
+<circle r="26" fill="url(#lm-e)"/>
+<g class="lm-eye">
+<ellipse class="lm-pupil" rx="8" ry="13" fill="#7fdcff"/>
+<path class="lm-happy" d="M-11 5Q0 -9 11 5" fill="none" stroke="#7fdcff" stroke-width="5" stroke-linecap="round"/>
+<path class="lm-flat" d="M-10 2H10" stroke="#7fdcff" stroke-width="5" stroke-linecap="round"/>
+<g class="lm-dots" fill="#7fdcff"><circle cx="-7" r="4"/><circle cx="7" r="4"/></g>
+</g>
+</g>
+</svg>

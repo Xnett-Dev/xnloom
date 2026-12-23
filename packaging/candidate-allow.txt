@@ -1,0 +1,3 @@
+# Lines of the source that must hold text that looks private, as path:regular expression. Review every addition.
+# A test that a credential is redacted needs one.
+tests/test_knowledge.py:BEGIN RSA PRIVATE KEY

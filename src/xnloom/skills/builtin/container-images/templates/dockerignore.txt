@@ -1,0 +1,14 @@
+# Save as .dockerignore next to the Dockerfile.
+.git
+.env
+*.env
+db_password.txt
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+.pytest_cache/
+Dockerfile
+compose.yaml

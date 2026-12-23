@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "xnloom",
+  "identifier": "org.xnett.xnloom",
+  "version": "0.1.0",
+  "build": { "frontendDist": "../src/xnloom/server/ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "xnloom desktop", "width": 1672, "height": 986, "minWidth": 420, "minHeight": 560, "decorations": false, "center": true, "preventOverflow": true, "dragDropEnabled": false, "backgroundColor": "#0a0a0a" }],
+    "security": { "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost http://127.0.0.1:*; base-uri 'none'; form-action 'none'" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.png"] }
+}

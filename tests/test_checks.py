@@ -87,8 +87,15 @@ def test_the_tests_are_asked_about_like_any_command(server, model, harness, calc
 def test_tests_the_model_ran_after_its_change_are_not_run_again(server, model, harness, calc, suffix):
     run = {"tool": "run_command", "arguments": {"command": "python3  -m unittest" + suffix}}
     model.answer = script(write(FIXED + "\n"), run, "Done, the tests pass.")
-    session = session_in(server, harness, calc, mode="auto") if suffix else session_in(server, harness, calc, rules=[RULE])
-    events = server.events(server.say("tidy add", session)[1])
+    session = session_in(server, harness, calc, rules=[RULE])
+    _, task = server.say("tidy add", session)
+    if suffix:
+        # Redirection needs a one-time decision even when the plain command has a rule.
+        asked = server.events(task, until=("approval", "finished"))[-1]["data"]["approval"]
+        assert asked["tool"] == "run_command" and asked["arguments"] == run["arguments"]
+        assert asked["rule"] is None
+        server.ok("POST", f"/approvals/{asked['id']}", json={"decision": "allow"})
+    events = server.events(task)
     assert not [e for e in events if e["type"] == "answer_check"]
     assert events[-1]["data"]["details"]["checks"]["tests"] == {"status": "passed", "command": "python3 -m unittest", "by": "assistant", "rounds": 0}
 
@@ -97,7 +104,7 @@ def test_later_commands_invalidate_an_earlier_pass(server, model, harness, calc)
     run = {"tool": "run_command", "arguments": {"command": "python3 -m unittest"}}
     later = {"tool": "run_command", "arguments": {"command": "python3 -c 'print(1)'"}}
     model.answer = script(write(FIXED + "\n"), run, later, "Done.")
-    session = session_in(server, harness, calc, mode="auto")
+    session = session_in(server, harness, calc, rules=[RULE, "run:" + later["arguments"]["command"]])
     events = server.events(server.say("tidy add", session)[1])
     assert len([e for e in events if e["type"] == "answer_check" and e["data"]["check"] == "tests"]) == 1
     assert events[-1]["data"]["details"]["checks"]["tests"]["status"] == "passed"
